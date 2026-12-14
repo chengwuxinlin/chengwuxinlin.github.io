@@ -136,12 +136,20 @@ def check_document(document, documents):
 def check_static_content(index):
     require(not re.search(r"gmail\.com|mailto:", index.path.read_text(encoding="utf-8-sig"), re.I),
             "index.html: private email contact must not be published; use LinkedIn")
+    for anchor in ("projects", "work", "publications", "about", "service", "contact",
+                   "ambient-field", "surface-caption", "motion-toggle", "motion-label",
+                   "project-viewer", "cover-viewer"):
+        require(anchor in index.ids, f"index.html: missing section or interaction target #{anchor}")
     projects = [e for e in index.find("article") if "data-category" in e.attrs]
     require(len(projects) >= 12, "index.html: selected work must contain the twelve reviewed project articles")
     categories = set()
     for project in projects:
         categories.update(project.attrs["data-category"].split())
         require("hidden" not in project.attrs, f"{project.attrs.get('id')}: project is hidden without JavaScript")
+        require(bool(project.descendants("summary")), f"{project.attrs.get('id')}: needs a native project disclosure")
+        artwork = [e for e in project.descendants("img") if e.attrs.get("src", "").startswith("assets/art/")]
+        require(len(artwork) == 1 and artwork[0].attrs.get("alt") == "",
+                f"{project.attrs.get('id')}: needs one decorative gallery image with empty alt")
         require(any(e.content() for e in project.descendants("h3")), f"{project.attrs.get('id')}: missing static project title")
         require(any(e.content() for e in project.descendants("p")), f"{project.attrs.get('id')}: missing static project description")
         covers = [e for e in project.descendants("figure") if "project-cover" in e.attrs.get("class", "").split()]
@@ -149,6 +157,9 @@ def check_static_content(index):
         if covers:
             images = covers[0].descendants("img")
             require(len(images) == 1 and bool(images[0].attrs.get("alt", "").strip()), f"{project.attrs.get('id')}: cover needs descriptive alt text")
+            links = covers[0].descendants("a")
+            require(len(links) == 1 and len(images) == 1 and links[0].attrs.get("href") == images[0].attrs.get("src"),
+                    f"{project.attrs.get('id')}: enlarged view and project detail must share the same figure")
             require(any(e.content() for e in covers[0].descendants("figcaption")), f"{project.attrs.get('id')}: cover needs a visible source/type caption")
     filters = [e for e in index.find("button") if "data-filter" in e.attrs]
     values = [e.attrs["data-filter"] for e in filters]
@@ -157,6 +168,8 @@ def check_static_content(index):
     require(categories == set(values) - {"all"}, "index.html: project categories and filter values differ")
     require(sum(e.attrs.get("aria-pressed") == "true" for e in filters) == 1, "index.html: exactly one filter should initially be pressed")
     require(all(e.attrs.get("aria-pressed") in {"true", "false"} for e in filters), "index.html: filters need aria-pressed")
+    layouts = {e.attrs["data-view"]: e.attrs.get("aria-pressed") for e in index.find("button") if "data-view" in e.attrs}
+    require(layouts == {"grid": "true", "list": "false"}, "index.html: check initial gallery layout controls")
     publication_lists = [e for e in index.find("ol") if "publication-list" in e.attrs.get("class", "").split()]
     publications = [item for listing in publication_lists for item in listing.children if item.tag == "li"]
     require(len(publications) >= 5, "index.html: selected publications must contain at least five static entries")

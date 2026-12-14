@@ -1,207 +1,484 @@
 (() => {
   "use strict";
-  const canvas = document.getElementById("ambient-field");
-  const button = document.getElementById("motion-toggle");
-  const label = document.getElementById("motion-label");
-  if (!canvas || !button || !label) return;
-  let context;
-  try { context = canvas.getContext("2d", { alpha: true }); } catch (_) { return; }
-  if (!context || !window.requestAnimationFrame || !window.matchMedia) return;
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-  const pointer = { x: 0, y: 0, active: false, strength: 0 };
-  const frameInterval = 1000 / 30;
-  const tau = Math.PI * 2;
-  let width = 0;
-  let height = 0;
-  let points = [];
-  let edges = [];
-  let elapsed = 0;
-  let frame = 0;
-  let lastFrameTime = null;
-  let userPaused = false;
 
-  function smoothstep(from, to, value) {
-    const t = Math.max(0, Math.min(1, (value - from) / (to - from)));
-    return t * t * (3 - 2 * t);
-  }
+  const tau = 2 * Math.PI;
+  const { cos, sin } = Math;
 
-  // Reproducible, irregular surface samples: no rows, rails, or mirrored lanes.
-  function sampleSurface(count) {
-    let seed = 38171;
+  // Parameters u and v travel along and around each surface. Positive z is nearer.
+  const surfaces = [
+    {
+      sample(u, v) {
+        const a = 2 * u - 1, b = 2 * v - 1;
+        const h = 0.55 * sin(3.9 * a + 2.2 * b) * cos(1.35 * b) + 0.18 * sin(4.8 * b + 0.5);
+        return [a * 0.96 + b * 0.29 - 0.04, b * 0.32 - h * 0.77 - 0.29 * a - 0.03, b * 0.6 + h * 0.3];
+      }
+    },
+    {
+      scale: 0.9,
+      sample(u, v) {
+        const t = u * tau, s = v * tau;
+        const w = 0.30 + 0.13 * cos(t * 3 + 0.3);
+        const a = s + t;
+        const r = 0.62 + w * cos(a) + 0.055 * cos(3 * t);
+        const x = r * cos(t);
+        const y = r * sin(t);
+        const z = w * sin(a) + 0.43 * cos(2 * t - 0.24);
+        return [0.92 * x + 0.4 * y, -0.26 * x + 0.40 * y - 0.59 * z, 0.6 * y + 0.75 * z];
+      }
+    },
+    {
+      scale: 0.84,
+      sample(u, v) {
+        const t = u * tau, s = v * tau + t * 2;
+        const x = (sin(t) + 2 * sin(2 * t)) * 0.265;
+        const y = (cos(t) - 2 * cos(2 * t)) * 0.265;
+        const z = -0.34 * sin(3 * t);
+        const dx = cos(t) + 4 * cos(2 * t), dy = -sin(t) + 4 * sin(2 * t);
+        const l = Math.hypot(dx, dy);
+        const r = 0.215 + 0.035 * cos(3 * t);
+        return [x + r * cos(s) * dy / l, (y - r * cos(s) * dx / l + 0.065) * 0.88, z + r * sin(s)];
+      }
+    }
+  ];
+
+  // Retain the long strands of the parameter grid. A small proportion of the
+  // points drift away from the surface, like dispersed ink around an etching.
+  function sampleField(surface, columns, rows) {
+    let seed = 91237;
     function random() {
-      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      seed = Math.imul(1664525, seed) + 1013904223 >>> 0;
       return seed / 4294967296;
     }
-    const samples = [];
-    const separation = 7 / count * 0.34;
-    for (let attempt = 0; samples.length < count && attempt < count * 80; attempt += 1) {
-      const u = random() * 2.8 - 1.4;
-      const v = random() * 2.5 - 1.25;
-      if (samples.some((p) => (u - p.u) ** 2 + (v - p.v) ** 2 < separation)) continue;
-      samples.push({ u, v, phase: random() * tau, size: 0.8 + random() * 0.85, accent: samples.length % 31 === 0 });
-    }
-    return samples;
-  }
-
-  function buildEdges() {
-    const links = new Map();
-    points.forEach((a, i) => {
-      const neighbors = points.map((b, j) => ({ j, distance: (a.u - b.u) ** 2 + (a.v - b.v) ** 2 }))
-        .filter((n) => n.j !== i && n.distance < 0.22)
-        .sort((a, b) => a.distance - b.distance).slice(0, 2);
-      neighbors.forEach(({ j }) => {
-        const first = Math.min(i, j);
-        const last = Math.max(i, j);
-        links.set(`${first}:${last}`, [first, last]);
-      });
-    });
-    edges = Array.from(links.values());
-  }
-
-  function sizeField() {
-    width = Math.max(1, window.innerWidth);
-    height = Math.max(1, window.innerHeight);
-    const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(height * ratio);
-    context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    const mobile = width <= 760;
-    const count = mobile ? Math.min(80, Math.max(54, Math.round(width * height / 6500)))
-      : Math.min(220, Math.max(130, Math.round(width * height / 6500)));
-    points = sampleSurface(count);
-    buildEdges();
-    draw(0);
-  }
-
-  // A shallow saddle with a long travelling wave, viewed obliquely in 3D.
-  // All points and traces use this same surface, including pointer deformation.
-  function project(u, v) {
-    const phase = elapsed * 0.065;
-    const z = 0.22 * (u * u - v * v) + 0.28 * Math.sin(2.4 * u + phase) * Math.cos(1.5 * v)
-      + 0.1 * Math.sin(2 * v - phase * 0.6);
-    const x = u * 0.94 + z * 0.342;
-    const depth = -u * 0.342 + z * 0.94;
-    const y = v * 0.825 - depth * 0.565;
-    const rotatedDepth = v * 0.565 + depth * 0.825;
-    const perspective = 1 / (1 + rotatedDepth * 0.16);
-    let screenX = width * 0.5 + (x * 0.969 + y * 0.247) * width * 0.46 * perspective;
-    let screenY = height * 0.5 + (-x * 0.247 + y * 0.969) * height * 0.58 * perspective;
-    if (pointer.strength > 0.001) {
-      const dx = screenX - pointer.x;
-      const dy = screenY - pointer.y;
-      const radius = Math.min(230, width * 0.3);
-      const influence = Math.exp(-(dx * dx + dy * dy) / (radius * radius)) * pointer.strength;
-      // A local bend follows the pointer; the sheet never collapses into it.
-      screenX += (dx * 0.09 - dy * 0.035) * influence;
-      screenY += (dy * 0.09 + dx * 0.035 - 15) * influence;
-    }
-    return { x: screenX, y: screenY, depth: Math.max(0, Math.min(1, (1.35 - rotatedDepth) / 2.7)) };
-  }
-
-  function draw(delta) {
-    context.clearRect(0, 0, width, height);
-    const interactive = pointer.active && finePointer.matches && !userPaused && !reducedMotion.matches;
-    const target = interactive ? 1 : 0;
-    pointer.strength += (target - pointer.strength) * (delta ? 1 - Math.exp(-delta * 3) : 1);
-    // Two nonparallel curves reveal the surface without a repeated wire grid.
-    context.lineWidth = 0.8;
-    [-0.63, 0.47].forEach((offset, trace) => {
-      context.beginPath();
-      for (let step = 0; step <= 72; step += 1) {
-        const u = -1.45 + step / 72 * 2.9;
-        const v = offset + 0.22 * Math.sin(u * 1.8 + trace * 1.4 + elapsed * 0.025);
-        const p = project(u, v);
-        if (!step) context.moveTo(p.x, p.y);
-        else context.lineTo(p.x, p.y);
+    const size = surface.scale || 1;
+    const data = new Float32Array(columns * rows * 4);
+    let i = 0;
+    for (let j = 0; j < rows; j++) {
+      const shift = random();
+      for (let k = 0; k < columns; k++) {
+        const u = (k + shift + 0.12 * random()) / columns;
+        const v = (j + 0.055 * random()) / rows;
+        const [x, y, z] = surface.sample(u, v);
+        const spread = random() ** 11;
+        const d = spread * 0.74;
+        data[i++] = size * x + (random() - 0.5) * d;
+        data[i++] = size * y + (random() - 0.5) * d;
+        data[i++] = size * z + (random() - 0.5) * d;
+        data[i++] = size * (0.62 + 0.72 * random()) * (1 - spread * 0.41);
       }
-      context.strokeStyle = trace ? "rgba(135, 114, 70, 0.06)" : "rgba(35, 75, 62, 0.075)";
-      context.stroke();
-    });
-
-    points.forEach((point) => {
-      const u = ((point.u + 1.4 + elapsed * 0.012) % 2.8) - 1.4;
-      const v = point.v + Math.sin(elapsed * 0.09 + point.phase) * 0.035;
-      const projected = project(u, v);
-      point.x = projected.x;
-      point.y = projected.y;
-      point.depth = projected.depth;
-      point.fade = smoothstep(0, 0.2, 1.4 - Math.abs(u));
-    });
-    const maxLength = width <= 760 ? 92 : 150;
-    context.lineWidth = 0.7;
-    edges.forEach(([from, to]) => {
-      const a = points[from];
-      const b = points[to];
-      const distance = Math.hypot(a.x - b.x, a.y - b.y);
-      if (distance > maxLength) return;
-      const alpha = (0.04 + (a.depth + b.depth) * 0.027) * (1 - smoothstep(maxLength * 0.55, maxLength, distance))
-        * Math.min(a.fade, b.fade);
-      context.strokeStyle = `rgba(35, 75, 62, ${alpha})`;
-      context.beginPath();
-      context.moveTo(a.x, a.y);
-      context.lineTo(b.x, b.y);
-      context.stroke();
-    });
-    points.forEach((point) => {
-      const alpha = (0.15 + point.depth * 0.19) * point.fade;
-      const radius = point.size * (0.7 + point.depth * 0.55);
-      context.fillStyle = point.accent ? `rgba(160, 121, 58, ${alpha})` : `rgba(35, 75, 62, ${alpha})`;
-      context.beginPath();
-      context.arc(point.x, point.y, radius, 0, tau);
-      context.fill();
-      if (point.accent && point.depth > 0.5) {
-        context.strokeStyle = `rgba(160, 121, 58, ${alpha * 0.3})`;
-        context.beginPath();
-        context.arc(point.x, point.y, radius + 3, 0, tau);
-        context.stroke();
-      }
-    });
-  }
-
-  function isRunning() {
-    return !userPaused && !reducedMotion.matches && !document.hidden;
-  }
-  function animate(timestamp) {
-    frame = 0;
-    if (!isRunning()) return;
-    if (lastFrameTime === null) lastFrameTime = timestamp - frameInterval;
-    const difference = timestamp - lastFrameTime;
-    if (difference >= frameInterval - 0.1) {
-      const delta = Math.min(difference, 66) / 1000;
-      elapsed += delta;
-      draw(delta);
-      lastFrameTime = timestamp;
     }
-    frame = window.requestAnimationFrame(animate);
+    return data;
   }
+
+  const vertexSource = `
+    attribute vec4 aFrom, aTo;
+    uniform vec2 uSize, uCenter, uFade, uBend;
+    uniform vec3 uPointer;
+    uniform float uPhase, uScale, uDpr, uMix, uReach;
+    varying vec4 vInk;
+    void main() {
+      // The left edge leads, with all strands settling together at the end.
+      float delay = clamp(0.62 * aFrom.x + 0.2 * aFrom.y, -0.8, 0.8);
+      vec4 p = mix(aFrom, aTo, uMix - delay * uMix * (1. - uMix));
+      float a = 0.115 * sin(uPhase);
+      float b = 0.09 * sin(1.5 * uPhase);
+      p.xz = mat2(cos(a), sin(a), -sin(a), cos(a)) * p.xz;
+      p.yz = mat2(cos(b), sin(b), -sin(b), cos(b)) * p.yz;
+      p.y += 0.04 * sin(2. * uPhase + p.x * 3.6 + p.z * 3.);
+      vec2 pos = uCenter + p.xy * uScale / (1. - p.z * 0.15);
+
+      // Bend the existing strands together, with zero slope at the edge.
+      float depth = smoothstep(-0.74, 0.58, p.z);
+      vec2 q = (pos - uPointer.xy) / uReach;
+      float k = max(0., 1. - dot(q, q));
+      float weight = k * k * uPointer.z * (0.78 + 0.25 * depth);
+      pos += weight * uReach * (uBend + vec2(0.08 * q.y, -0.22 * q.x));
+
+      float diameter = (1.03 + 1.5 * depth) * p.w * clamp(uScale / 389., 0.65, 1.35);
+      vec3 color = mix(vec3(0.35, 0.64, 1.), vec3(0.007, 0.1, 0.73), depth);
+      // Catch the light along the lifted crest without outlining the cursor.
+      float glint = weight * smoothstep(-0.52, 0.28, q.x - 0.68 * q.y);
+      color = mix(color, vec3(0.18, 0.46, 1.), glint * 0.87);
+      vInk = vec4(color, (0.29 + 0.54 * depth) * p.w);
+      vInk.a *= smoothstep(uFade.x, uFade.y, pos.x / uSize.x);
+      vInk.a *= smoothstep(0., 26., pos.y);
+      gl_Position = vec4((pos / uSize - 0.5) * vec2(2., -2.), 0., 1.);
+      gl_PointSize = (diameter + 0.65) * uDpr;
+    }`;
+  const fragmentSource = `
+    precision mediump float;
+    varying vec4 vInk;
+    void main() {
+      vec2 p = gl_PointCoord * 2. - 1.;
+      gl_FragColor = vec4(vInk.rgb, vInk.a * (1. - smoothstep(0.32, 1., length(p))));
+    }`;
+
+  // Upload the next surface only when the transition starts. Animation and
+  // pointer deformation stay on the GPU between frames.
+  function gpuRenderer(canvas) {
+    const gl = canvas.getContext("webgl", { alpha: false, antialias: false, depth: false });
+    if (!gl) return null;
+    const program = gl.createProgram();
+    for (const [type, source] of [[gl.VERTEX_SHADER, vertexSource], [gl.FRAGMENT_SHADER, fragmentSource]]) {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      gl.attachShader(program, shader);
+      gl.deleteShader(shader);
+    }
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
+    gl.useProgram(program);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    gl.clearColor(1, 1, 1, 1);
+    const buffers = ["aFrom", "aTo"].map(name => {
+      const buffer = gl.createBuffer();
+      const index = gl.getAttribLocation(program, name);
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+      gl.enableVertexAttribArray(index);
+      gl.vertexAttribPointer(index, 4, gl.FLOAT, false, 0, 0);
+      return buffer;
+    });
+    const loc = name => gl.getUniformLocation(program, name);
+    const size = loc("uSize"), center = loc("uCenter"), ratio = loc("uDpr"), radius = loc("uScale");
+    const fade = loc("uFade"), reach = loc("uReach");
+    const cursor = loc("uPointer"), clock = loc("uPhase"), mix = loc("uMix"), bend = loc("uBend");
+    let count;
+    return {
+      dense: true,
+      set(from, to) {
+        count = to.length / 4;
+        buffers.forEach((buffer, i) => {
+          gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+          gl.bufferData(gl.ARRAY_BUFFER, i ? to : from, gl.STATIC_DRAW);
+        });
+      },
+      resize() {
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.uniform2f(size, width, height);
+        gl.uniform2f(center, centerX, centerY);
+        // Reserve a wider quiet zone for the text on small laptops.
+        if (compact) gl.uniform2f(fade, -1, 0);
+        else if (width <= 1150) gl.uniform2f(fade, 0.44, 0.62);
+        else gl.uniform2f(fade, 0.38, 0.56);
+        gl.uniform1f(ratio, dpr);
+        gl.uniform1f(radius, scale);
+        gl.uniform1f(reach, hoverRadius);
+      },
+      draw(blend, phase) {
+        gl.uniform1f(clock, phase);
+        gl.uniform1f(mix, blend);
+        gl.uniform2f(bend, pointer.dx, pointer.dy);
+        gl.uniform3f(cursor, pointer.x, pointer.y, pointer.strength);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.drawArrays(gl.POINTS, 0, count);
+      }
+    };
+  }
+
+  // Use a smaller set of points on machines without WebGL.
+  function cpuRenderer(canvas) {
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return null;
+    let a, b;
+    return {
+      set(from, to) { a = from; b = to; },
+      resize() { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); },
+      draw(blend, phase) {
+        ctx.clearRect(0, 0, width, height);
+        const sway = 0.12 * sin(phase);
+        const size = Math.max(1.25, scale / 150);
+        for (let i = 0; i < b.length; i += 4) {
+          const delay = Math.max(-0.8, Math.min(0.8, 0.62 * a[i] + 0.2 * a[i+1]));
+          const amount = blend - delay * blend * (1 - blend);
+          const u = a[i] + amount * (b[i] - a[i]);
+          const v = a[i+1] + amount * (b[i+1] - a[i+1]);
+          const z = a[i+2] + amount * (b[i+2] - a[i+2]);
+          const s = scale / (1 - z * 0.15);
+          let x = centerX + (u + sway * z) * s;
+          let y = centerY + (v + 0.04 * sin(phase * 2 + 3.6 * u + z * 3)) * s;
+          const r = size * (a[i+3] + amount * (b[i+3] - a[i+3])) * (1 + z * 0.6);
+          if (pointer.strength > 0.001) {
+            const dx = (x - pointer.x) / hoverRadius, dy = (y - pointer.y) / hoverRadius;
+            const k = Math.max(0, 1 - dx * dx - dy * dy);
+            const weight = k * k * pointer.strength * hoverRadius;
+            x += weight * (pointer.dx + 0.08 * dy);
+            y += weight * (pointer.dy - 0.22 * dx);
+          }
+          ctx.fillStyle = z > 0 ? "#143ae7aa" : "#4274ff77";
+          ctx.fillRect(x, y, r, r);
+        }
+      }
+    };
+  }
+
+  const canvas = document.getElementById("ambient-field");
+  if (!canvas) return;
+  const pause = document.getElementById("motion-toggle");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const pointer = { x: 0, y: 0, tx: 0, ty: 0, dx: 0, dy: 0, strength: 0, active: false };
+  // A silent 4/4 rhythm at 64 beats per minute. Hold for six bars and
+  // transition for two. Only count time when the artwork is in view.
+  const barSeconds = 4 * 60 / 64;
+  const holdSeconds = 6 * barSeconds, morphSeconds = 2 * barSeconds;
+  const phraseSeconds = holdSeconds + morphSeconds;
+  let width, height, dpr, scale, centerX, centerY, hoverRadius;
+  let time = 0, pluck = 1, progress = 1, selected = 0, nextChange = holdSeconds;
+  let lost = false, paused = false, visible = true, last = 0, frame = 0;
+  const renderer = gpuRenderer(canvas) || cpuRenderer(canvas);
+  if (!renderer) return;
+
+  let compact;
+  const samples = [];
+  function points(index) {
+    if (!samples[index]) {
+      const dims = !renderer.dense ? [240, 76] : compact ? [444, 94] : [885, 142];
+      samples[index] = sampleField(surfaces[index], ...dims);
+    }
+    return samples[index];
+  }
+
+  function draw() {
+    const blend = 0.5 - 0.5 * cos(Math.PI * progress);
+    renderer.draw(blend, tau * time / phraseSeconds);
+  }
+
+  function resize() {
+    const w = Math.max(1, canvas.clientWidth), h = Math.max(1, canvas.clientHeight);
+    const density = Math.min(devicePixelRatio || 1, 2);
+    if (width === w && height === h && dpr === density) return;
+    width = w;
+    height = h;
+    dpr = density;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    if (compact !== (width <= 800)) {
+      compact = width <= 800;
+      samples.length = 0;
+      const previous = (selected + surfaces.length - 1) % surfaces.length;
+      renderer.set(points(progress === 1 ? selected : previous), points(selected));
+    }
+    // Let the surface continue off the edge, leaving the type in the quiet area.
+    centerX = width * (compact ? 0.53 : 0.758);
+    centerY = height * (compact ? 0.53 : 0.5);
+    scale = compact ? Math.min(width * 0.53, height * 0.58)
+                    : Math.min(width * 0.424, height * 0.65);
+    // Cap the interaction in CSS pixels, independent of the surface or screen size.
+    hoverRadius = Math.max(44, Math.min(82, scale * 0.17));
+    renderer.resize();
+    draw();
+  }
+
+  function advance() {
+    const current = points(selected);
+    selected = (selected + 1) % surfaces.length;
+    renderer.set(current, points(selected));
+    progress = (time - nextChange) / morphSeconds;
+    nextChange += phraseSeconds;
+  }
+
+  function tick(now) {
+    frame = requestAnimationFrame(tick);
+    const moving = Math.abs(pointer.tx - pointer.x) + Math.abs(pointer.ty - pointer.y) > 0.5;
+    const busy = moving || Math.abs(Number(pointer.active) - pointer.strength) > 0.01 || progress < 1 || pluck < 1;
+    if (now - last < (busy && renderer.dense ? 15 : 32)) return;
+    const dt = Math.min(0.15, (now - last) / 1000);
+    last = now;
+    time += dt;
+    if (time >= nextChange) advance();
+    else progress = Math.min(1, progress + dt / morphSeconds);
+    // The lag between the pointer and its target gives the fold a direction.
+    const follow = 1 - Math.exp(-dt * 14);
+    pointer.x += (pointer.tx - pointer.x) * follow;
+    pointer.y += (pointer.ty - pointer.y) * follow;
+    const x = pointer.tx - pointer.x, y = pointer.ty - pointer.y;
+    const drag = 0.16 / Math.max(30, Math.hypot(x, y));
+    pluck = Math.min(1, pluck + dt / 1.2);
+    const lift = sin(tau * pluck) * (1 - pluck) ** 2;
+    pointer.dx = x * drag;
+    pointer.dy = y * drag * 0.65 - 0.18 - 0.24 * lift;
+    pointer.strength += (Number(pointer.active || pluck < 0.3) - pointer.strength) * (1 - Math.exp(-dt * 9));
+    if (!pointer.active && pointer.strength < 0.001) pointer.strength = 0;
+    draw();
+  }
+
+  // A short moving bundle of contours uses a small transparent canvas. The
+  // tail catches up with the cursor, so no animation runs while reading.
+  function installTrace() {
+    const layer = document.createElement("canvas");
+    const ctx = layer.getContext("2d");
+    if (!ctx) return;
+    layer.id = "pointer-trace";
+    layer.setAttribute("aria-hidden", "true");
+    layer.hidden = true;
+    canvas.parentNode.after(layer);
+
+    const half = 172;
+    const density = Math.min(window.devicePixelRatio || 1, 2);
+    layer.width = layer.height = Math.round(2 * half * density);
+    layer.style.width = layer.style.height = 2 * half + "px";
+    ctx.setTransform(density, 0, 0, density, 0, 0);
+    ctx.lineCap = ctx.lineJoin = "round";
+
+    const path = Array.from({ length: 26 }, () => ({ x: 0, y: 0, arc: 0 }));
+    const head = path[0], tail = path[path.length - 1];
+    let request = 0, previous = 0, lastMove = -Infinity;
+    let opacity = 0, intensity = 0, light = false;
+
+    function stop() {
+      cancelAnimationFrame(request);
+      request = 0;
+      lastMove = -Infinity;
+      opacity = 0;
+      layer.hidden = true;
+    }
+
+    function paint(now) {
+      const dt = Math.min(48, Math.max(1, now - previous));
+      previous = now;
+      const follow = dt / (dt + 9);
+      let distance = 0;
+      for (let i = 1; i < path.length; i++) {
+        const p = path[i], prev = path[i - 1];
+        p.x += (prev.x - p.x) * follow;
+        p.y += (prev.y - p.y) * follow;
+        distance += Math.hypot(p.x - prev.x, p.y - prev.y);
+        p.arc = distance;
+      }
+      if (distance < 1) return stop();
+
+      // Keep fast gestures within the same footprint. A slow move draws finer lines.
+      const scale = Math.min(1, 148 / distance);
+      // Ease out on a sharp reversal, where the marks would overlap.
+      const chord = Math.hypot(tail.x - head.x, tail.y - head.y);
+      const energy = Math.min(1, distance / 86) * Math.sqrt(chord / distance);
+      opacity += (intensity - opacity) * (1 - Math.exp(-dt / 65));
+      const x = Math.round(head.x) - half, y = Math.round(head.y) - half;
+      layer.style.transform = "translate3d(" + x + "px," + y + "px,0)";
+      ctx.clearRect(0, 0, half * 2, half * 2);
+      const fade = ctx.createRadialGradient(half, half, 0, half, half, distance * scale);
+      const ink = light ? "238,245,255" : "32,69,238";
+      fade.addColorStop(0, "rgba(" + ink + ",0)");
+      fade.addColorStop(0.26, "rgba(" + ink + ",0.82)");
+      fade.addColorStop(0.62, "rgba(" + ink + ",0.42)");
+      fade.addColorStop(1, "rgba(" + ink + ",0)");
+      ctx.strokeStyle = fade;
+      ctx.globalAlpha = opacity * energy;
+      const twist = 0.25 + 0.42 * sin(now * 0.002);
+      for (let row = -4; row <= 4; row++) {
+        ctx.beginPath();
+        ctx.lineWidth = row % 2 ? 1.35 : 0.85;
+        ctx.setLineDash(row % 2 ? [0.5, 3.3] : []);
+        ctx.moveTo(half, half);
+        for (let i = 1; i < path.length; i++) {
+          const p = path[i];
+          const a = path[Math.max(0, i - 2)], b = path[Math.min(path.length - 1, i + 2)];
+          const arc = Math.PI * p.arc / distance;
+          const spread = 6 * sin(2 * arc) + row * 5.3 * cos(arc * 1.07 + twist);
+          const offset = energy * sin(arc) * spread / Math.max(1, b.arc - a.arc);
+          ctx.lineTo(half + scale * (p.x - head.x) - (b.y - a.y) * offset,
+            half + scale * (p.y - head.y) + (b.x - a.x) * offset);
+        }
+        ctx.stroke();
+      }
+      layer.hidden = false;
+      request = requestAnimationFrame(paint);
+    }
+
+    function track(event) {
+      if (paused || reduced.matches || lost || event.pointerType !== "mouse" || event.buttons) return;
+      if (event.target.closest("header, dialog, button, a, summary, input, label, img")) {
+        intensity = 0;
+        return;
+      }
+      const now = performance.now();
+      if (Math.hypot(event.clientX - head.x, event.clientY - head.y) > 260) stop();
+      if (!request && now - lastMove < 120) {
+        for (const point of path) {
+          point.x = head.x;
+          point.y = head.y;
+        }
+        previous = lastMove;
+        request = requestAnimationFrame(paint);
+      }
+      lastMove = now;
+      head.x = event.clientX;
+      head.y = event.clientY;
+      light = !!event.target.closest("#contact, footer");
+      intensity = event.target.closest("h1,h2,h3,h4,p,li,figcaption") ? 0.24 : 0.64;
+      if (event.target === canvas) intensity *= compact ? 0.18 : Math.min(1, Math.max(0.32, (0.65 - head.x / width) * 4.5));
+    }
+    document.addEventListener("pointermove", track, { passive: true });
+    document.addEventListener("pointerleave", stop);
+    document.addEventListener("visibilitychange", stop);
+    document.addEventListener("pointerdown", stop, { passive: true });
+    window.addEventListener("scroll", stop, { passive: true });
+    window.addEventListener("blur", stop);
+    reduced.addEventListener("change", stop);
+    pause.addEventListener("click", stop);
+  }
+
   function updateMotion() {
-    if (frame) window.cancelAnimationFrame(frame);
+    cancelAnimationFrame(frame);
     frame = 0;
-    lastFrameTime = null;
+    pause.hidden = reduced.matches || lost;
+    pause.classList.toggle("paused", paused);
+    pause.title = paused ? "Resume background motion" : "Pause background motion";
+    document.getElementById("motion-label").textContent = pause.title;
     pointer.active = false;
-    label.textContent = userPaused ? "Resume background motion" : "Pause background motion";
-    button.hidden = reducedMotion.matches;
-    if (isRunning()) frame = window.requestAnimationFrame(animate);
-    else if (!document.hidden) draw(0);
+    if (reduced.matches) {
+      progress = pluck = 1;
+      pointer.strength = 0;
+      draw();
+    } else if (!paused && !lost && visible && !document.hidden) {
+      last = performance.now();
+      frame = requestAnimationFrame(tick);
+    }
   }
-  button.addEventListener("click", () => { userPaused = !userPaused; updateMotion(); });
-  window.addEventListener("pointermove", (event) => {
-    if (!isRunning() || !finePointer.matches || event.pointerType !== "mouse") return;
-    pointer.x = event.clientX;
-    pointer.y = event.clientY;
+  function move(event) {
+    if (!frame || !event.isPrimary) return;
+    if (event.target !== canvas) {
+      release();
+      return;
+    }
+    const box = canvas.getBoundingClientRect();
+    pointer.tx = event.clientX - box.left;
+    pointer.ty = event.clientY - box.top;
+    if (pointer.strength < 0.01) {
+      pointer.x = pointer.tx;
+      pointer.y = pointer.ty;
+    }
     pointer.active = true;
-  }, { passive: true });
-  document.documentElement.addEventListener("pointerleave", () => { pointer.active = false; }, { passive: true });
-  window.addEventListener("blur", () => { pointer.active = false; });
-  window.addEventListener("resize", sizeField, { passive: true });
-  document.addEventListener("visibilitychange", updateMotion);
-  function listenToPreference(query, listener) {
-    if (query.addEventListener) query.addEventListener("change", listener);
-    else if (query.addListener) query.addListener(listener);
+    if (event.type === "pointerdown") pluck = 0;
   }
-  listenToPreference(reducedMotion, updateMotion);
-  listenToPreference(finePointer, () => { pointer.active = false; });
-  sizeField();
+  function release() { pointer.active = false; }
+  const hero = canvas.closest(".hero");
+  hero.addEventListener("pointermove", move, { passive: true });
+  hero.addEventListener("pointerdown", move, { passive: true });
+  hero.addEventListener("pointerup", event => { if (event.pointerType !== "mouse") release(); });
+  hero.addEventListener("pointercancel", release);
+  hero.addEventListener("pointerleave", release);
+  window.addEventListener("blur", release);
+  window.addEventListener("scroll", release, { passive: true });
+  pause.addEventListener("click", () => { paused = !paused; updateMotion(); });
+  document.addEventListener("visibilitychange", updateMotion);
+  reduced.addEventListener("change", updateMotion);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      updateMotion();
+    }).observe(canvas);
+  }
+  if ("ResizeObserver" in window) new ResizeObserver(resize).observe(canvas);
+  else window.addEventListener("resize", resize);
+  canvas.addEventListener("webglcontextlost", () => {
+    lost = true;
+    updateMotion();
+    canvas.parentElement.classList.remove("is-live");
+  });
+  resize();
+  installTrace();
+  canvas.parentElement.classList.toggle("is-gpu", !!renderer.dense);
+  canvas.parentElement.classList.add("is-live");
   updateMotion();
 })();

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wuxinlin Cheng — AI Researcher & Engineer</title>
   <meta name="description" content="Wuxinlin Cheng, Ph.D. AI researcher and engineer at KLA, connecting robust machine learning, computer vision, and mathematical foundations to real-world systems.">
-  <meta name="theme-color" content="#f6f5f0">
+  <meta name="theme-color" content="#ffffff">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Wuxinlin Cheng — AI Researcher & Engineer">
   <meta property="og:description" content="Reliable AI, from theory to practice. Explore selected work, publications, and the background behind the research.">
@@ -13,40 +13,57 @@
   <link rel="canonical" href="https://chengwuxinlin.github.io/">
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/newsreader-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css">
   <link rel="stylesheet" href="assets/css/ambient-field.css">
   <script src="assets/js/site.js" defer></script>
   <script src="assets/js/ambient-field.js" defer></script>
 </head>
 <body id="top">
-  <canvas id="ambient-field" aria-hidden="true"></canvas>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <div class="header-inner container">
-      <a class="brand" href="#top" aria-label="Wuxinlin Cheng, home">
-        <span class="brand-monogram" aria-hidden="true">WC</span>
-        <span>Wuxinlin Cheng<span class="brand-degree">, Ph.D.</span></span>
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Wuxinlin Cheng, Ph.D., home">
+        <svg class="brand-mark" viewBox="0 0 50 38" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
+          <path id="wave" d="M2 3C8 3 7 21 14 21S19 3 25 3 30 21 36 21 42 3 48 3"/>
+          <use href="#wave" y="4.5"/><use href="#wave" y="9"/><use href="#wave" y="13.5"/>
+        </svg>
+        <span>Wuxinlin Cheng, Ph.D.</span>
       </a>
-      <nav class="primary-nav" aria-label="Main navigation">
-        <a href="#work">Work</a><a href="#publications">Publications</a><a href="#about">About</a><a class="nav-contact" href="#contact">Let’s connect <svg class="icon icon-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="main-nav" hidden>Menu <span aria-hidden="true"></span></button>
+      <nav class="primary-nav" id="main-nav" aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="#publications">Publications</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="nav-contact">Let’s connect <svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
       </nav>
     </div>
   </header>
   <main id="main" tabindex="-1">
-    <section class="hero container" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="small-line" aria-hidden="true"></span> AI researcher & engineer</p>
-        <h1 id="hero-title">Reliable AI,<br>from <em>theory</em><br>to practice.</h1>
-        <p class="hero-description">I’m Wuxinlin. I connect mathematical foundations with machine learning to build systems that are more robust, efficient, and useful in the real world.</p>
-        <div class="hero-actions"><a class="button button-primary" href="#work">Explore my work <svg class="icon icon-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a><a class="text-link" href="#publications">Read the research <svg class="icon icon-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a></div>
-        <p class="current-role"><span class="status-dot" aria-hidden="true"></span> Currently at <strong>KLA</strong><span class="role-divider" aria-hidden="true">/</span> AI Algorithm Engineer</p>
-        <a class="service-teaser" href="#service">ICCAD 2026 <span>TPC member &amp; session chair</span> <svg class="icon icon-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-copy">
+          <p class="role">AI researcher & engineer</p>
+          <h1 id="hero-title">Reliable AI,<br> from <em>theory</em><br> to practice.</h1>
+          <p class="intro">I’m Wuxinlin. I connect mathematical foundations with machine learning to build systems that are more robust, efficient, and useful in the real world.</p>
+          <div class="hero-actions"><a class="button" href="#work">Explore my work <svg class="icon icon-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a><a class="text-link" href="#publications">Read the research <svg class="icon icon-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a></div>
+        </div>
       </div>
-      <figure class="hero-figure">
-        <div class="figure-top"><span>STRUCTURE → LEARNING → SYSTEMS</span><span aria-hidden="true">[ 01 ]</span></div>
-        <img src="assets/images/research-field-v2.svg" width="620" height="520" alt="A shaded mathematical manifold with fine mesh, contour traces, and connected nodes around an ochre focal point." fetchpriority="high">
-        <figcaption><span>A mathematical lens.<br>A practical purpose.</span><span class="figure-note">A conceptual illustration of<br>the connections behind my work.</span></figcaption>
+      <figure class="art">
+        <div class="stage" role="img" aria-label="A mathematical surface drawn with thousands of blue particles." aria-describedby="surface-caption">
+          <canvas id="ambient-field" aria-hidden="true"></canvas>
+        </div>
+        <figcaption class="sr-only" id="surface-caption">Structure → Learning → Systems. A mathematical lens. A practical purpose. A conceptual illustration of the connections behind my work.</figcaption>
+        <button type="button" id="motion-toggle" class="circle" hidden title="Pause background motion"><span id="motion-label" class="sr-only">Pause background motion</span><svg class="icon icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 6v12m7-12v12"/></svg> <svg class="icon icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5v14l11-7Z"/></svg></button>
       </figure>
+      <div class="container">
+        <div class="hero-notes">
+          <p class="current-role">Currently at <strong>KLA</strong> <span class="role-divider" aria-hidden="true">/</span> AI Algorithm Engineer</p>
+          <a class="service-teaser" href="#service">ICCAD 2026 <span>TPC member &amp; session chair</span> <svg class="icon icon-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+        </div>
+      </div>
     </section>
     <div class="focus-strip container" aria-label="Research focus">
       <div><span class="index-label">01</span><p><strong>Robust learning</strong><span>Stability under changing conditions</span></p></div>
@@ -55,138 +72,384 @@
     </div>
     <section class="section container" id="work" aria-labelledby="work-title">
       <span id="projects" class="anchor-alias" aria-hidden="true"></span>
-      <div class="section-heading"><div><p class="eyebrow">01 / Selected work</p><h2 id="work-title">Ideas, put to work.</h2></div><p>Research and engineering across model reliability,<br class="desktop-break"> industrial perception, and generative systems.</p></div>
+      <div class="section-heading">
+        <div><p class="eyebrow">01 / Selected work</p><h2 id="work-title">Ideas, put to work.</h2></div>
+        <p class="section-description">Research and engineering across model reliability, industrial perception, and generative systems.</p>
+        <div class="view-switch" role="group" aria-label="Project layout" hidden>
+          <button type="button" data-view="grid" aria-label="Grid view" aria-pressed="true" title="Grid view"><svg class="icon icon-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></button>
+          <button type="button" data-view="list" aria-label="List view" aria-pressed="false" title="List view"><svg class="icon icon-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+        </div>
+      </div>
       <div class="work-toolbar" id="work-tools" hidden>
-        <div class="filter-group" role="group" aria-label="Filter selected work"><button type="button" data-filter="all" aria-pressed="true">All topics <span id="project-total"></span></button><button type="button" data-filter="research" aria-pressed="false">Research</button><button type="button" data-filter="industrial" aria-pressed="false">Industrial AI</button><button type="button" data-filter="generative" aria-pressed="false">Generative AI</button><button type="button" data-filter="systems" aria-pressed="false">ML systems</button></div>
+        <div class="filter-group" role="group" aria-label="Filter selected work"><button type="button" data-filter="all" aria-pressed="true">All topics <span id="project-total"></span></button>
+          <button type="button" data-filter="research" aria-pressed="false">Research</button>
+          <button type="button" data-filter="industrial" aria-pressed="false">Industrial AI</button>
+          <button type="button" data-filter="generative" aria-pressed="false">Generative AI</button>
+          <button type="button" data-filter="systems" aria-pressed="false">ML systems</button></div>
         <div class="search-row"><label class="project-search" for="project-search"><svg class="icon icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="sr-only">Search projects</span><input id="project-search" type="search" placeholder="Search projects or methods" autocomplete="off"></label><p class="result-count" id="work-count" role="status" aria-live="polite" aria-atomic="true"></p></div>
       </div>
       <div class="empty-results" id="empty-results" hidden><p>No projects match these filters.</p><button type="button" class="text-link" id="reset-projects">Clear search and filters</button></div>
-      <div class="work-grid">
+      <div class="work-grid" id="catalogue">
+        <article class="work-card" data-category="research" id="work-cirstag">
+          <details>
+            <summary>
+              <h3>
+                <span class="print"><img src="assets/art/cirstag.webp" width="900" height="600" loading="lazy" decoding="async" fetchpriority="low" alt=""></span>
+                <span class="work-meta"><span>Research</span><span>DAC 2025</span></span>
+                <span class="project-title">CirSTAG: circuit-model sensitivity</span>
+                <svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+              </h3>
+            </summary>
+            <div class="project-info">
+              <figure class="project-cover">
+              <a aria-label="View larger cover: CirSTAG: circuit-model sensitivity (opens in a new tab)" class="cover-link" href="assets/images/covers/cirstag.svg" rel="noopener noreferrer" target="_blank">
+              <img alt="A circuit schematic with sensitive pins highlighted, beside a published DES comparison of predicted delay changes." decoding="async" height="675" loading="lazy" src="assets/images/covers/cirstag.svg" width="1200"/>
+              <span aria-hidden="true" class="cover-zoom"><svg aria-hidden="true" class="icon icon-expand" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"></path></svg></span>
+              </a>
+              <figcaption><span>CirSTAG / DES benchmark</span><span class="cover-kind">Published data</span></figcaption>
+              </figure>
+              <div class="work-body" role="group" aria-label="Inside the work">
+                <p>CirSTAG studies circuit-model stability on graph-based manifolds, connecting spectral methods with the behavior of graph neural networks.</p>
+                <div class="work-tags"><span>Graph learning</span><span class="award-tag">Best Paper Nominee</span></div>
+                <p><strong>The question.</strong> How can we understand and improve the stability of learned models for circuit design?</p>
+                <p><strong>The approach.</strong> Analyze input and output graph-based manifolds to identify sensitive circuit elements under changes in graph structure and node features.</p>
+                <p><strong>The outcome.</strong> First-author research at DAC 2025, selected as a Best Paper Nominee.</p>
+                <a class="text-link" href="https://doi.org/10.1109/DAC63849.2025.11132637" rel="noopener noreferrer" target="_blank">Read CirSTAG <svg aria-hidden="true" class="icon icon-external" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M14 3h7v7M21 3l-11 11M10 3H3v18h18v-7"></path></svg></a>
+              </div>
+              <p class="cover-source-note"><strong>About the cover.</strong> The circuit is schematic. The DES bars replot Table I of CirSTAG: mean relative change in GNN-predicted arrival time, with 10% of nodes perturbed and pin capacitance scaled by 10. Stable: 0.0068%; sensitive: 0.5211%.</p>
+            </div>
+          </details>
+        </article>
         <article class="work-card" data-category="industrial" id="work-vision">
-          <figure class="project-cover">
-            <a class="cover-link" href="assets/images/covers/wafer-segmentation.webp" target="_blank" rel="noopener noreferrer" aria-label="View larger cover: Tiny-particle wafer segmentation (opens in a new tab)">
-              <img src="assets/images/covers/wafer-segmentation.webp" width="1200" height="675" alt="Illustrated wafer particles and their corresponding segmentation masks, with matching locations and boundaries." loading="lazy" decoding="async">
-              <span class="cover-zoom" aria-hidden="true"><svg class="icon icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/></svg></span>
-            </a>
-            <figcaption><span>Image to particle mask</span><span class="cover-kind">Illustration</span></figcaption>
-          </figure>
-          <div class="work-body"><div class="work-meta"><span>Industrial AI</span><span>KLA · 2024–present</span></div><h3>Tiny-particle wafer segmentation</h3><p>Structure-aware segmentation for tiny-particle wafer inspection, bringing together boundary information, local complexity, and a compact student model.</p><div class="work-tags"><span>Computer vision</span><span>Knowledge distillation</span></div><details><summary>Inside the work <svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><div class="work-details"><p><strong>The challenge.</strong> Preserve fine structural detail while keeping a vision model compact enough for high-throughput inspection.</p><p><strong>The approach.</strong> A teacher–student pipeline that uses boundary salience, structural complexity, and local feature variation to guide learning.</p><p><strong>The result.</strong> A 7 percentage-point mIoU improvement to 80% in internal validation of the prototype.</p><p class="cover-source-note"><strong>About the cover.</strong> The cover illustrates image-to-mask segmentation; it is not a KLA inspection sample or model output.</p></div></details></div>
+          <details>
+            <summary>
+              <h3>
+                <span class="print"><img src="assets/art/vision.webp" width="900" height="600" loading="lazy" decoding="async" fetchpriority="low" alt=""></span>
+                <span class="work-meta"><span>Industrial AI</span><span>KLA · 2024–present</span></span>
+                <span class="project-title">Tiny-particle wafer segmentation</span>
+                <svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+              </h3>
+            </summary>
+            <div class="project-info">
+              <figure class="project-cover">
+              <a aria-label="View larger cover: Tiny-particle wafer segmentation (opens in a new tab)" class="cover-link" href="assets/images/covers/wafer-segmentation.svg" rel="noopener noreferrer" target="_blank">
+              <img alt="Illustrated wafer particles and their corresponding segmentation masks, with matching locations and boundaries." decoding="async" height="675" loading="lazy" src="assets/images/covers/wafer-segmentation.svg" width="1200"/>
+              <span aria-hidden="true" class="cover-zoom"><svg aria-hidden="true" class="icon icon-expand" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"></path></svg></span>
+              </a>
+              <figcaption><span>Image to particle mask</span><span class="cover-kind">Illustration</span></figcaption>
+              </figure>
+              <div class="work-body" role="group" aria-label="Inside the work">
+                <p>Structure-aware segmentation for tiny-particle wafer inspection, bringing together boundary information, local complexity, and a compact student model.</p>
+                <div class="work-tags"><span>Computer vision</span><span>Knowledge distillation</span></div>
+                <p><strong>The challenge.</strong> Preserve fine structural detail while keeping a vision model compact enough for high-throughput inspection.</p>
+                <p><strong>The approach.</strong> A teacher–student pipeline that uses boundary salience, structural complexity, and local feature variation to guide learning.</p>
+                <p><strong>The result.</strong> A 7 percentage-point mIoU improvement to 80% in internal validation of the prototype.</p>
+              </div>
+              <p class="cover-source-note"><strong>About the cover.</strong> The cover illustrates image-to-mask segmentation; it is not a KLA inspection sample or model output.</p>
+            </div>
+          </details>
         </article>
         <article class="work-card" data-category="industrial generative" id="work-diffusion">
-          <figure class="project-cover">
-            <a class="cover-link" href="assets/images/covers/spectral-diffusion.webp" target="_blank" rel="noopener noreferrer" aria-label="View larger cover: Conditional diffusion for metrology (opens in a new tab)">
-              <img src="assets/images/covers/spectral-diffusion.webp" width="1200" height="675" alt="Random noise and conditioning inputs pass through a diffusion model to create illustrative spectral samples." loading="lazy" decoding="async">
-              <span class="cover-zoom" aria-hidden="true"><svg class="icon icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/></svg></span>
-            </a>
-            <figcaption><span>Noise to synthetic spectra</span><span class="cover-kind">Method illustration</span></figcaption>
-          </figure>
-          <div class="work-body"><div class="work-meta"><span>Industrial / Generative AI</span><span>KLA</span></div><h3>Conditional diffusion for metrology</h3><p>Conditional diffusion for spectral-data synthesis, exploring how generative modeling can improve metrology under distribution shift.</p><div class="work-tags"><span>Diffusion models</span><span>OOD robustness</span></div><details><summary>Inside the work <svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><div class="work-details"><p><strong>The challenge.</strong> Build more reliable multi-label regression models from noisy, high-dimensional physical measurements.</p><p><strong>The approach.</strong> Synthesize spectral data with conditional diffusion and evaluate both in-distribution and out-of-distribution behavior.</p><p><strong>The context.</strong> Industry research at KLA. The implementation and internal evaluation data are not shared here.</p><p class="cover-source-note"><strong>About the cover.</strong> The signals illustrate conditional generation. They are not industrial measurements or model evaluation results.</p></div></details></div>
-        </article>
-        <article class="work-card" data-category="research" id="work-cirstag">
-          <figure class="project-cover">
-            <a class="cover-link" href="assets/images/covers/cirstag.webp" target="_blank" rel="noopener noreferrer" aria-label="View larger cover: CirSTAG: circuit-model sensitivity (opens in a new tab)">
-              <img src="assets/images/covers/cirstag.webp" width="1200" height="675" alt="A circuit schematic with sensitive pins highlighted, beside a published DES comparison of predicted delay changes." loading="lazy" decoding="async">
-              <span class="cover-zoom" aria-hidden="true"><svg class="icon icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/></svg></span>
-            </a>
-            <figcaption><span>CirSTAG / DES benchmark</span><span class="cover-kind">Published data</span></figcaption>
-          </figure>
-          <div class="work-body"><div class="work-meta"><span>Research</span><span>DAC 2025</span></div><h3>CirSTAG: circuit-model sensitivity</h3><p>CirSTAG studies circuit-model stability on graph-based manifolds, connecting spectral methods with the behavior of graph neural networks.</p><div class="work-tags"><span>Graph learning</span><span class="award-tag">Best Paper Nominee</span></div><details><summary>Inside the work <svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><div class="work-details"><p><strong>The question.</strong> How can we understand and improve the stability of learned models for circuit design?</p><p><strong>The approach.</strong> Analyze input and output graph-based manifolds to identify sensitive circuit elements under changes in graph structure and node features.</p><p><strong>The outcome.</strong> First-author research at DAC 2025, selected as a Best Paper Nominee.</p><a class="text-link" href="https://doi.org/10.1109/DAC63849.2025.11132637" target="_blank" rel="noopener noreferrer">Read CirSTAG <svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3h7v7M21 3l-11 11M10 3H3v18h18v-7"/></svg></a><p class="cover-source-note"><strong>About the cover.</strong> The circuit is schematic. The DES bars replot Table I of CirSTAG: mean relative change in GNN-predicted arrival time, with 10% of nodes perturbed and pin capacitance scaled by 10. Stable: 0.0068%; sensitive: 0.5211%.</p></div></details></div>
+          <details>
+            <summary>
+              <h3>
+                <span class="print"><img src="assets/art/diffusion.webp" width="900" height="600" loading="lazy" decoding="async" fetchpriority="low" alt=""></span>
+                <span class="work-meta"><span>Industrial / Generative AI</span><span>KLA</span></span>
+                <span class="project-title">Conditional diffusion for metrology</span>
+                <svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+              </h3>
+            </summary>
+            <div class="project-info">
+              <figure class="project-cover">
+              <a aria-label="View larger cover: Conditional diffusion for metrology (opens in a new tab)" class="cover-link" href="assets/images/covers/spectral-diffusion.svg" rel="noopener noreferrer" target="_blank">
+              <img alt="Random noise and conditioning inputs pass through a diffusion model to create illustrative spectral samples." decoding="async" height="675" loading="lazy" src="assets/images/covers/spectral-diffusion.svg" width="1200"/>
+              <span aria-hidden="true" class="cover-zoom"><svg aria-hidden="true" class="icon icon-expand" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"></path></svg></span>
+              </a>
+              <figcaption><span>Noise to synthetic spectra</span><span class="cover-kind">Method illustration</span></figcaption>
+              </figure>
+              <div class="work-body" role="group" aria-label="Inside the work">
+                <p>Conditional diffusion for spectral-data synthesis, exploring how generative modeling can improve metrology under distribution shift.</p>
+                <div class="work-tags"><span>Diffusion models</span><span>OOD robustness</span></div>
+                <p><strong>The challenge.</strong> Build more reliable multi-label regression models from noisy, high-dimensional physical measurements.</p>
+                <p><strong>The approach.</strong> Synthesize spectral data with conditional diffusion and evaluate both in-distribution and out-of-distribution behavior.</p>
+                <p><strong>The context.</strong> Industry research at KLA. The implementation and internal evaluation data are not shared here.</p>
+              </div>
+              <p class="cover-source-note"><strong>About the cover.</strong> The signals illustrate conditional generation. They are not industrial measurements or model evaluation results.</p>
+            </div>
+          </details>
         </article>
         <article class="work-card" data-category="research" id="work-spade">
-          <figure class="project-cover">
-            <a class="cover-link" href="assets/images/covers/spade.webp" target="_blank" rel="noopener noreferrer" aria-label="View larger cover: SPADE: black-box robustness (opens in a new tab)">
-              <img src="assets/images/covers/spade.webp" width="1200" height="675" alt="Handwritten digit examples from the SPADE project figure pass through a schematic sensitivity analysis to identify fragile samples." loading="lazy" decoding="async">
-              <span class="cover-zoom" aria-hidden="true"><svg class="icon icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/></svg></span>
-            </a>
-            <figcaption><span>SPADE / handwritten digits</span><span class="cover-kind">Source examples</span></figcaption>
-          </figure>
-          <div class="work-body"><div class="work-meta"><span>Research</span><span>ICML 2021</span></div><h3>SPADE: black-box robustness</h3><p>SPADE evaluates black-box adversarial robustness through the relationship between input and output graph manifolds.</p><div class="work-tags"><span>Spectral methods</span><span>Adversarial robustness</span></div><details><summary>Inside the work <svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><div class="work-details"><p><strong>The question.</strong> How can we assess model and sample sensitivity without relying on access to a model’s internal gradients?</p><p><strong>The approach.</strong> Use a spectral graph-based measure to study local input–output behavior and inform robustness evaluation and adversarial training.</p><a class="text-link" href="https://proceedings.mlr.press/v139/cheng21a.html" target="_blank" rel="noopener noreferrer">Read SPADE <svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3h7v7M21 3l-11 11M10 3H3v18h18v-7"/></svg></a><p class="cover-source-note"><strong>About the cover.</strong> The digit tiles come from the original SPADE project figure. The connecting graph illustrates the method; it does not assign new numerical scores or show clean/adversarial image pairs.</p></div></details></div>
-        </article>
-        <article class="work-card" data-category="research" id="work-salman">
-          <figure class="project-cover">
-            <a class="cover-link" href="assets/images/covers/salman.webp" target="_blank" rel="noopener noreferrer" aria-label="View larger cover: SALMAN: language-model stability (opens in a new tab)">
-              <img src="assets/images/covers/salman.webp" width="1200" height="675" alt="Illustrative text variants pass through a language model into a graph comparison that highlights a sensitive relationship." loading="lazy" decoding="async">
-              <span class="cover-zoom" aria-hidden="true"><svg class="icon icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/></svg></span>
-            </a>
-            <figcaption><span>SALMAN / language-model stability</span><span class="cover-kind">Method illustration</span></figcaption>
-          </figure>
-          <div class="work-body"><div class="work-meta"><span>Research</span><span>Preprint · 2025</span></div><h3>SALMAN: language-model stability</h3><p>A graph-manifold approach to finding language-model inputs whose small changes can produce unstable output behavior.</p><div class="work-tags"><span>Language models</span><span>Robustness evaluation</span></div><details><summary>Inside the work <svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><div class="work-details"><p><strong>The question.</strong> Which text samples are most sensitive to perturbations?</p><p><strong>The approach.</strong> Compare input and output relationships using Distance Mapping Distortion, then use sample-level stability to guide robustness evaluation and training.</p><p><strong>The status.</strong> Research preprint; first author.</p><a class="text-link" href="https://arxiv.org/abs/2508.18306" target="_blank" rel="noopener noreferrer">Read the preprint <svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3h7v7M21 3l-11 11M10 3H3v18h18v-7"/></svg></a><p class="cover-source-note"><strong>About the cover.</strong> A conceptual view of input–output relationship distortion, not actual model responses or measured stability scores.</p></div></details></div>
-        </article>
-        <article class="work-card" data-category="research" id="work-sagman">
-          <figure class="project-cover">
-            <a class="cover-link" href="assets/images/covers/sagman.webp" target="_blank" rel="noopener noreferrer" aria-label="View larger cover: SAGMAN: graph-model stability (opens in a new tab)">
-              <img src="assets/images/covers/sagman.webp" width="1200" height="675" alt="Corresponding graph neighborhoods show an edge change and an altered output relationship, highlighting sensitivity in a graph neural network." loading="lazy" decoding="async">
-              <span class="cover-zoom" aria-hidden="true"><svg class="icon icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/></svg></span>
-            </a>
-            <figcaption><span>SAGMAN / graph-model stability</span><span class="cover-kind">Method illustration</span></figcaption>
-          </figure>
-          <div class="work-body"><div class="work-meta"><span>Research</span><span>Preprint · 2024</span></div><h3>SAGMAN: graph-model stability</h3><p>Spectral analysis of how graph neural networks transform relationships between nodes, revealing sensitivity to changes in edges and features.</p><div class="work-tags"><span>Graph neural networks</span><span>Spectral methods</span></div><details><summary>Inside the work <svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><div class="work-details"><p><strong>The question.</strong> Which graph nodes become unstable when connections or features change?</p><p><strong>The approach.</strong> Build distance-preserving graph-based manifolds with spectral embeddings and probabilistic graphical models, then analyze distortion between model input and output.</p><p><strong>The status.</strong> Research preprint; first author. Applications include GNN stability, recommendation models, and robustness research.</p><a class="text-link" href="https://arxiv.org/abs/2402.08653" target="_blank" rel="noopener noreferrer">Read the preprint <svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3h7v7M21 3l-11 11M10 3H3v18h18v-7"/></svg></a><p class="cover-source-note"><strong>About the cover.</strong> A conceptual graph perturbation and mapping. Highlighted connections illustrate sensitivity; they are not a measured benchmark result.</p></div></details></div>
+          <details>
+            <summary>
+              <h3>
+                <span class="print"><img src="assets/art/spade.webp" width="900" height="600" loading="lazy" decoding="async" fetchpriority="low" alt=""></span>
+                <span class="work-meta"><span>Research</span><span>ICML 2021</span></span>
+                <span class="project-title">SPADE: black-box robustness</span>
+                <svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+              </h3>
+            </summary>
+            <div class="project-info">
+              <figure class="project-cover">
+              <a aria-label="View larger cover: SPADE: black-box robustness (opens in a new tab)" class="cover-link" href="assets/images/covers/spade.svg" rel="noopener noreferrer" target="_blank">
+              <img alt="Handwritten digit examples from the SPADE project figure pass through a schematic sensitivity analysis to identify fragile samples." decoding="async" height="675" loading="lazy" src="assets/images/covers/spade.svg" width="1200"/>
+              <span aria-hidden="true" class="cover-zoom"><svg aria-hidden="true" class="icon icon-expand" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"></path></svg></span>
+              </a>
+              <figcaption><span>SPADE / handwritten digits</span><span class="cover-kind">Source examples</span></figcaption>
+              </figure>
+              <div class="work-body" role="group" aria-label="Inside the work">
+                <p>SPADE evaluates black-box adversarial robustness through the relationship between input and output graph manifolds.</p>
+                <div class="work-tags"><span>Spectral methods</span><span>Adversarial robustness</span></div>
+                <p><strong>The question.</strong> How can we assess model and sample sensitivity without relying on access to a model’s internal gradients?</p>
+                <p><strong>The approach.</strong> Use a spectral graph-based measure to study local input–output behavior and inform robustness evaluation and adversarial training.</p>
+                <a class="text-link" href="https://proceedings.mlr.press/v139/cheng21a.html" rel="noopener noreferrer" target="_blank">Read SPADE <svg aria-hidden="true" class="icon icon-external" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M14 3h7v7M21 3l-11 11M10 3H3v18h18v-7"></path></svg></a>
+              </div>
+              <p class="cover-source-note"><strong>About the cover.</strong> The digit tiles come from the original SPADE project figure. The connecting graph illustrates the method; it does not assign new numerical scores or show clean/adversarial image pairs.</p>
+            </div>
+          </details>
         </article>
         <article class="work-card" data-category="research" id="work-sgm">
-          <figure class="project-cover">
-            <a class="cover-link" href="assets/images/covers/sgm-pinn.webp" target="_blank" rel="noopener noreferrer" aria-label="View larger cover: SGM-PINN: efficient physics learning (opens in a new tab)">
-              <img src="assets/images/covers/sgm-pinn.webp" width="1200" height="675" alt="Sampling a flow domain around an obstacle, followed by an actual absolute-pressure-error field from the SGM-PINN paper." loading="lazy" decoding="async">
-              <span class="cover-zoom" aria-hidden="true"><svg class="icon icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/></svg></span>
-            </a>
-            <figcaption><span>SGM-PINN / fluid simulation</span><span class="cover-kind">Paper result</span></figcaption>
-          </figure>
-          <div class="work-body"><div class="work-meta"><span>Research</span><span>DAC 2024</span></div><h3>SGM-PINN: efficient physics learning</h3><p>SGM-PINN uses sampling graphical models to make training physics-informed neural networks more efficient.</p><div class="work-tags"><span>Scientific ML</span><span>Training efficiency</span></div><details><summary>Inside the work <svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><div class="work-details"><p><strong>The question.</strong> Can a model learn the relevant physics while spending less time on redundant training samples?</p><p><strong>The approach.</strong> Graph-based importance sampling for PINNs, studied on computational fluid dynamics workloads.</p><p><strong>My contribution.</strong> Co-author on the DAC 2024 publication.</p><a class="text-link" href="https://arxiv.org/abs/2407.07358" target="_blank" rel="noopener noreferrer">Read SGM-PINN <svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3h7v7M21 3l-11 11M10 3H3v18h18v-7"/></svg></a><p class="cover-source-note"><strong>About the cover.</strong> Sampling locations are illustrative. The pressure-error panel is adapted from <a href="https://arxiv.org/html/2407.07358v1" target="_blank" rel="noopener noreferrer">Anticev, Aghdaei, Cheng &amp; Feng, SGM-PINN, Figure 4</a>; its field colors and color scale are preserved. This adapted cover is licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>.</p></div></details></div>
-        </article>
-        <article class="work-card" data-category="industrial" id="work-copper">
-          <figure class="project-cover">
-            <a class="cover-link" href="assets/images/covers/copper-dishing.webp" target="_blank" rel="noopener noreferrer" aria-label="View larger cover: Learning to measure copper dishing (opens in a new tab)">
-              <img src="assets/images/covers/copper-dishing.webp" width="1200" height="675" alt="A conceptual copper cross-section shows a recessed surface and a dishing-depth measurement, connected to an ML estimation workflow." loading="lazy" decoding="async">
-              <span class="cover-zoom" aria-hidden="true"><svg class="icon icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/></svg></span>
-            </a>
-            <figcaption><span>Copper dishing / learning to measure</span><span class="cover-kind">Method illustration</span></figcaption>
-          </figure>
-          <div class="work-body"><div class="work-meta"><span>Industrial AI</span><span>SPIE presentation · 2026</span></div><h3>Learning to measure copper dishing</h3><p>Machine learning for Cu dishing metrology in advanced packaging, connecting semiconductor measurements with data-driven estimation.</p><div class="work-tags"><span>Semiconductor metrology</span><span>Applied ML</span></div><details><summary>Inside the work <svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><div class="work-details"><p><strong>The work.</strong> Developed ML methods for semiconductor metrology and advanced packaging at KLA.</p><p><strong>The presentation.</strong> Machine-Learning Solution for Cu Dishing Metrology in Advanced Packaging, SPIE Advanced Lithography + Patterning 2026.</p><p><strong>The context.</strong> Industry research; proprietary implementation and evaluation data are not shared here.</p><p class="cover-source-note"><strong>About the cover.</strong> A schematic cross-section and measurement workflow. Geometry is conceptual, with no measured dimensions or proprietary sample data.</p></div></details></div>
+          <details>
+            <summary>
+              <h3>
+                <span class="print"><img src="assets/art/sgm.webp" width="900" height="600" loading="lazy" decoding="async" fetchpriority="low" alt=""></span>
+                <span class="work-meta"><span>Research</span><span>DAC 2024</span></span>
+                <span class="project-title">SGM-PINN: efficient physics learning</span>
+                <svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+              </h3>
+            </summary>
+            <div class="project-info">
+              <figure class="project-cover">
+              <a aria-label="View larger cover: SGM-PINN: efficient physics learning (opens in a new tab)" class="cover-link" href="assets/images/covers/sgm-pinn.svg" rel="noopener noreferrer" target="_blank">
+              <img alt="Sampling a flow domain around an obstacle, followed by an actual absolute-pressure-error field from the SGM-PINN paper." decoding="async" height="675" loading="lazy" src="assets/images/covers/sgm-pinn.svg" width="1200"/>
+              <span aria-hidden="true" class="cover-zoom"><svg aria-hidden="true" class="icon icon-expand" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"></path></svg></span>
+              </a>
+              <figcaption><span>SGM-PINN / fluid simulation</span><span class="cover-kind">Paper result</span></figcaption>
+              </figure>
+              <div class="work-body" role="group" aria-label="Inside the work">
+                <p>SGM-PINN uses sampling graphical models to make training physics-informed neural networks more efficient.</p>
+                <div class="work-tags"><span>Scientific ML</span><span>Training efficiency</span></div>
+                <p><strong>The question.</strong> Can a model learn the relevant physics while spending less time on redundant training samples?</p>
+                <p><strong>The approach.</strong> Graph-based importance sampling for PINNs, studied on computational fluid dynamics workloads.</p>
+                <p><strong>My contribution.</strong> Co-author on the DAC 2024 publication.</p>
+                <a class="text-link" href="https://arxiv.org/abs/2407.07358" rel="noopener noreferrer" target="_blank">Read SGM-PINN <svg aria-hidden="true" class="icon icon-external" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M14 3h7v7M21 3l-11 11M10 3H3v18h18v-7"></path></svg></a>
+              </div>
+              <p class="cover-source-note"><strong>About the cover.</strong> Sampling locations are illustrative. The pressure-error panel is adapted from <a href="https://arxiv.org/html/2407.07358v1" rel="noopener noreferrer" target="_blank">Anticev, Aghdaei, Cheng &amp; Feng, SGM-PINN, Figure 4</a>; its field colors and color scale are preserved. This adapted cover is licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener noreferrer" target="_blank">CC BY-NC-SA 4.0</a>.</p>
+            </div>
+          </details>
         </article>
         <article class="work-card" data-category="generative" id="work-avatars">
-          <figure class="project-cover">
-            <a class="cover-link" href="assets/images/covers/avatars.webp" target="_blank" rel="noopener noreferrer" aria-label="View larger cover: RITA: real-time talking avatars (opens in a new tab)">
-              <img src="assets/images/covers/avatars.webp" width="1200" height="675" alt="Three actual talking-avatar demo frames show the same character with changing mouth and facial expressions." loading="lazy" decoding="async">
-              <span class="cover-zoom" aria-hidden="true"><svg class="icon icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/></svg></span>
-            </a>
-            <figcaption><span>RITA / talking-avatar demo</span><span class="cover-kind">Actual demo frames</span></figcaption>
-          </figure>
-          <div class="work-body"><div class="work-meta"><span>Generative AI</span><span>CVPR 2024 demo</span></div><h3>RITA: real-time talking avatars</h3><p>Real-time talking avatars that connect facial reconstruction, speech synthesis, lip synchronization, and interactive dialogue.</p><div class="work-tags"><span>Multimodal systems</span><span>Real-time inference</span></div><details><summary>Inside the work <svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><div class="work-details"><p><strong>The work.</strong> As a scientific advisor and AI-lab lead, I worked on 3D avatar assistants combining visual, speech, emotion, and language components.</p><p><strong>The demonstration.</strong> Co-developed RITA, a real-time interactive talking-avatar framework demonstrated at CVPR 2024.</p><a class="text-link" href="https://media.eventhosts.cc/Conferences/CVPR2024/CVPR_main_conf_2024.pdf" target="_blank" rel="noopener noreferrer">View the CVPR demo program (PDF) <svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3h7v7M21 3l-11 11M10 3H3v18h18v-7"/></svg></a><p class="cover-source-note"><strong>About the cover.</strong> The cover uses actual output frames at 0.0, 1.0, and 3.0 seconds from the <a href="https://drive.google.com/file/d/1HsqRwAYIS7WWpbNsqjjuBPfROzYh0opo/view" target="_blank" rel="noopener noreferrer">project demo</a>. These are not input portraits.</p></div></details></div>
+          <details>
+            <summary>
+              <h3>
+                <span class="print"><img src="assets/art/avatars.webp" width="900" height="600" loading="lazy" decoding="async" fetchpriority="low" alt=""></span>
+                <span class="work-meta"><span>Generative AI</span><span>CVPR 2024 demo</span></span>
+                <span class="project-title">RITA: real-time talking avatars</span>
+                <svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+              </h3>
+            </summary>
+            <div class="project-info">
+              <figure class="project-cover">
+              <a aria-label="View larger cover: RITA: real-time talking avatars (opens in a new tab)" class="cover-link" href="assets/images/covers/avatars.svg" rel="noopener noreferrer" target="_blank">
+              <img alt="Three actual talking-avatar demo frames show the same character with changing mouth and facial expressions." decoding="async" height="675" loading="lazy" src="assets/images/covers/avatars.svg" width="1200"/>
+              <span aria-hidden="true" class="cover-zoom"><svg aria-hidden="true" class="icon icon-expand" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"></path></svg></span>
+              </a>
+              <figcaption><span>RITA / talking-avatar demo</span><span class="cover-kind">Actual demo frames</span></figcaption>
+              </figure>
+              <div class="work-body" role="group" aria-label="Inside the work">
+                <p>Real-time talking avatars that connect facial reconstruction, speech synthesis, lip synchronization, and interactive dialogue.</p>
+                <div class="work-tags"><span>Multimodal systems</span><span>Real-time inference</span></div>
+                <p><strong>The work.</strong> As a scientific advisor and AI-lab lead, I worked on 3D avatar assistants combining visual, speech, emotion, and language components.</p>
+                <p><strong>The demonstration.</strong> Co-developed RITA, a real-time interactive talking-avatar framework demonstrated at CVPR 2024.</p>
+                <a class="text-link" href="https://media.eventhosts.cc/Conferences/CVPR2024/CVPR_main_conf_2024.pdf" rel="noopener noreferrer" target="_blank">View the CVPR demo program (PDF) <svg aria-hidden="true" class="icon icon-external" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M14 3h7v7M21 3l-11 11M10 3H3v18h18v-7"></path></svg></a>
+              </div>
+              <p class="cover-source-note"><strong>About the cover.</strong> The cover uses actual output frames at 0.0, 1.0, and 3.0 seconds from the <a href="https://drive.google.com/file/d/1HsqRwAYIS7WWpbNsqjjuBPfROzYh0opo/view" rel="noopener noreferrer" target="_blank">project demo</a>. These are not input portraits.</p>
+            </div>
+          </details>
+        </article>
+        <article class="work-card" data-category="research" id="work-salman">
+          <details>
+            <summary>
+              <h3>
+                <span class="print"><img src="assets/art/salman.webp" width="900" height="600" loading="lazy" decoding="async" fetchpriority="low" alt=""></span>
+                <span class="work-meta"><span>Research</span><span>Preprint · 2025</span></span>
+                <span class="project-title">SALMAN: language-model stability</span>
+                <svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+              </h3>
+            </summary>
+            <div class="project-info">
+              <figure class="project-cover">
+              <a aria-label="View larger cover: SALMAN: language-model stability (opens in a new tab)" class="cover-link" href="assets/images/covers/salman.svg" rel="noopener noreferrer" target="_blank">
+              <img alt="Illustrative text variants pass through a language model into a graph comparison that highlights a sensitive relationship." decoding="async" height="675" loading="lazy" src="assets/images/covers/salman.svg" width="1200"/>
+              <span aria-hidden="true" class="cover-zoom"><svg aria-hidden="true" class="icon icon-expand" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"></path></svg></span>
+              </a>
+              <figcaption><span>SALMAN / language-model stability</span><span class="cover-kind">Method illustration</span></figcaption>
+              </figure>
+              <div class="work-body" role="group" aria-label="Inside the work">
+                <p>A graph-manifold approach to finding language-model inputs whose small changes can produce unstable output behavior.</p>
+                <div class="work-tags"><span>Language models</span><span>Robustness evaluation</span></div>
+                <p><strong>The question.</strong> Which text samples are most sensitive to perturbations?</p>
+                <p><strong>The approach.</strong> Compare input and output relationships using Distance Mapping Distortion, then use sample-level stability to guide robustness evaluation and training.</p>
+                <p><strong>The status.</strong> Research preprint; first author.</p>
+                <a class="text-link" href="https://arxiv.org/abs/2508.18306" rel="noopener noreferrer" target="_blank">Read the preprint <svg aria-hidden="true" class="icon icon-external" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M14 3h7v7M21 3l-11 11M10 3H3v18h18v-7"></path></svg></a>
+              </div>
+              <p class="cover-source-note"><strong>About the cover.</strong> A conceptual view of input–output relationship distortion, not actual model responses or measured stability scores.</p>
+            </div>
+          </details>
+        </article>
+        <article class="work-card" data-category="research" id="work-sagman">
+          <details>
+            <summary>
+              <h3>
+                <span class="print"><img src="assets/art/sagman.webp" width="900" height="600" loading="lazy" decoding="async" fetchpriority="low" alt=""></span>
+                <span class="work-meta"><span>Research</span><span>Preprint · 2024</span></span>
+                <span class="project-title">SAGMAN: graph-model stability</span>
+                <svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+              </h3>
+            </summary>
+            <div class="project-info">
+              <figure class="project-cover">
+              <a aria-label="View larger cover: SAGMAN: graph-model stability (opens in a new tab)" class="cover-link" href="assets/images/covers/sagman.svg" rel="noopener noreferrer" target="_blank">
+              <img alt="Corresponding graph neighborhoods show an edge change and an altered output relationship, highlighting sensitivity in a graph neural network." decoding="async" height="675" loading="lazy" src="assets/images/covers/sagman.svg" width="1200"/>
+              <span aria-hidden="true" class="cover-zoom"><svg aria-hidden="true" class="icon icon-expand" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"></path></svg></span>
+              </a>
+              <figcaption><span>SAGMAN / graph-model stability</span><span class="cover-kind">Method illustration</span></figcaption>
+              </figure>
+              <div class="work-body" role="group" aria-label="Inside the work">
+                <p>Spectral analysis of how graph neural networks transform relationships between nodes, revealing sensitivity to changes in edges and features.</p>
+                <div class="work-tags"><span>Graph neural networks</span><span>Spectral methods</span></div>
+                <p><strong>The question.</strong> Which graph nodes become unstable when connections or features change?</p>
+                <p><strong>The approach.</strong> Build distance-preserving graph-based manifolds with spectral embeddings and probabilistic graphical models, then analyze distortion between model input and output.</p>
+                <p><strong>The status.</strong> Research preprint; first author. Applications include GNN stability, recommendation models, and robustness research.</p>
+                <a class="text-link" href="https://arxiv.org/abs/2402.08653" rel="noopener noreferrer" target="_blank">Read the preprint <svg aria-hidden="true" class="icon icon-external" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M14 3h7v7M21 3l-11 11M10 3H3v18h18v-7"></path></svg></a>
+              </div>
+              <p class="cover-source-note"><strong>About the cover.</strong> A conceptual graph perturbation and mapping. Highlighted connections illustrate sensitivity; they are not a measured benchmark result.</p>
+            </div>
+          </details>
+        </article>
+        <article class="work-card" data-category="industrial" id="work-copper">
+          <details>
+            <summary>
+              <h3>
+                <span class="print"><img src="assets/art/copper.webp" width="900" height="600" loading="lazy" decoding="async" fetchpriority="low" alt=""></span>
+                <span class="work-meta"><span>Industrial AI</span><span>SPIE presentation · 2026</span></span>
+                <span class="project-title">Learning to measure copper dishing</span>
+                <svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+              </h3>
+            </summary>
+            <div class="project-info">
+              <figure class="project-cover">
+              <a aria-label="View larger cover: Learning to measure copper dishing (opens in a new tab)" class="cover-link" href="assets/images/covers/copper-dishing.svg" rel="noopener noreferrer" target="_blank">
+              <img alt="A conceptual copper cross-section shows a recessed surface and a dishing-depth measurement, connected to an ML estimation workflow." decoding="async" height="675" loading="lazy" src="assets/images/covers/copper-dishing.svg" width="1200"/>
+              <span aria-hidden="true" class="cover-zoom"><svg aria-hidden="true" class="icon icon-expand" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"></path></svg></span>
+              </a>
+              <figcaption><span>Copper dishing / learning to measure</span><span class="cover-kind">Method illustration</span></figcaption>
+              </figure>
+              <div class="work-body" role="group" aria-label="Inside the work">
+                <p>Machine learning for Cu dishing metrology in advanced packaging, connecting semiconductor measurements with data-driven estimation.</p>
+                <div class="work-tags"><span>Semiconductor metrology</span><span>Applied ML</span></div>
+                <p><strong>The work.</strong> Developed ML methods for semiconductor metrology and advanced packaging at KLA.</p>
+                <p><strong>The presentation.</strong> Machine-Learning Solution for Cu Dishing Metrology in Advanced Packaging, SPIE Advanced Lithography + Patterning 2026.</p>
+                <p><strong>The context.</strong> Industry research; proprietary implementation and evaluation data are not shared here.</p>
+              </div>
+              <p class="cover-source-note"><strong>About the cover.</strong> A schematic cross-section and measurement workflow. Geometry is conceptual, with no measured dimensions or proprietary sample data.</p>
+            </div>
+          </details>
         </article>
         <article class="work-card" data-category="industrial" id="work-vials">
-          <figure class="project-cover">
-            <a class="cover-link" href="assets/images/covers/vial-inspection.webp" target="_blank" rel="noopener noreferrer" aria-label="View larger cover: Efficient vial inspection (opens in a new tab)">
-              <img src="assets/images/covers/vial-inspection.webp" width="1200" height="675" alt="Actual vial inspection images show negative and positive source examples, with original annotations retained." loading="lazy" decoding="async">
-              <span class="cover-zoom" aria-hidden="true"><svg class="icon icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/></svg></span>
-            </a>
-            <figcaption><span>Vial classification / inspection examples</span><span class="cover-kind">Source examples</span></figcaption>
-          </figure>
-          <div class="work-body"><div class="work-meta"><span>Industrial AI</span><span>LEMA · 2021–2023</span></div><h3>Efficient vial inspection</h3><p>Industrial vial classification that brings together data curation, model pruning, and robust training to improve inspection quality and throughput.</p><div class="work-tags"><span>Computer vision</span><span>Model compression</span></div><details><summary>Inside the work <svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><div class="work-details"><p><strong>The challenge.</strong> Improve classification while reducing inference cost in an industrial inspection pipeline.</p><p><strong>The approach.</strong> Curate the training data, prune the network, and strengthen training against perturbations.</p><p><strong>The result.</strong> A 42% relative accuracy improvement over the prior model and a 5.8× inference speedup in internal evaluation.</p><p class="cover-source-note"><strong>About the cover.</strong> The negative and positive examples come from the original LEMA project figure. Boxes and arrows are source annotations; these are not before-and-after model outputs.</p></div></details></div>
+          <details>
+            <summary>
+              <h3>
+                <span class="print"><img src="assets/art/vials.webp" width="900" height="600" loading="lazy" decoding="async" fetchpriority="low" alt=""></span>
+                <span class="work-meta"><span>Industrial AI</span><span>LEMA · 2021–2023</span></span>
+                <span class="project-title">Efficient vial inspection</span>
+                <svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+              </h3>
+            </summary>
+            <div class="project-info">
+              <figure class="project-cover">
+              <a aria-label="View larger cover: Efficient vial inspection (opens in a new tab)" class="cover-link" href="assets/images/covers/vial-inspection.svg" rel="noopener noreferrer" target="_blank">
+              <img alt="Actual vial inspection images show negative and positive source examples, with original annotations retained." decoding="async" height="675" loading="lazy" src="assets/images/covers/vial-inspection.svg" width="1200"/>
+              <span aria-hidden="true" class="cover-zoom"><svg aria-hidden="true" class="icon icon-expand" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"></path></svg></span>
+              </a>
+              <figcaption><span>Vial classification / inspection examples</span><span class="cover-kind">Source examples</span></figcaption>
+              </figure>
+              <div class="work-body" role="group" aria-label="Inside the work">
+                <p>Industrial vial classification that brings together data curation, model pruning, and robust training to improve inspection quality and throughput.</p>
+                <div class="work-tags"><span>Computer vision</span><span>Model compression</span></div>
+                <p><strong>The challenge.</strong> Improve classification while reducing inference cost in an industrial inspection pipeline.</p>
+                <p><strong>The approach.</strong> Curate the training data, prune the network, and strengthen training against perturbations.</p>
+                <p><strong>The result.</strong> A 42% relative accuracy improvement over the prior model and a 5.8× inference speedup in internal evaluation.</p>
+              </div>
+              <p class="cover-source-note"><strong>About the cover.</strong> The negative and positive examples come from the original LEMA project figure. Boxes and arrows are source annotations; these are not before-and-after model outputs.</p>
+            </div>
+          </details>
         </article>
         <article class="work-card" data-category="industrial" id="work-hair">
-          <figure class="project-cover">
-            <a class="cover-link" href="assets/images/covers/hair-detection.webp" target="_blank" rel="noopener noreferrer" aria-label="View larger cover: Finding fine contaminants (opens in a new tab)">
-              <img src="assets/images/covers/hair-detection.webp" width="1200" height="675" alt="An actual material-inspection image and an enlarged crop reveal the same fine hair-like contaminant inside its original annotation." loading="lazy" decoding="async">
-              <span class="cover-zoom" aria-hidden="true"><svg class="icon icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/></svg></span>
-            </a>
-            <figcaption><span>Hair detection / overview and detail</span><span class="cover-kind">Source example</span></figcaption>
-          </figure>
-          <div class="work-body"><div class="work-meta"><span>Industrial AI</span><span>LEMA · 2021–2023</span></div><h3>Finding fine contaminants</h3><p>Hair detection in visually complex inspection images, with an emphasis on learning from limited data and maintaining reliability under image corruption.</p><div class="work-tags"><span>Small-data learning</span><span>Robust vision</span></div><details><summary>Inside the work <svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><div class="work-details"><p><strong>The challenge.</strong> Detect fine hair-like contaminants against complex material textures.</p><p><strong>The approach.</strong> Robust training and augmentation, evaluated on a small internal dataset and severity-5 image corruptions.</p><p><strong>The context.</strong> Scientific advisory work on industrial computer vision at LEMA.</p><p class="cover-source-note"><strong>About the cover.</strong> The overview and magnified detail use the same original inspection image. The red box is a source annotation, not a new prediction.</p></div></details></div>
+          <details>
+            <summary>
+              <h3>
+                <span class="print"><img src="assets/art/hair.webp" width="900" height="600" loading="lazy" decoding="async" fetchpriority="low" alt=""></span>
+                <span class="work-meta"><span>Industrial AI</span><span>LEMA · 2021–2023</span></span>
+                <span class="project-title">Finding fine contaminants</span>
+                <svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+              </h3>
+            </summary>
+            <div class="project-info">
+              <figure class="project-cover">
+              <a aria-label="View larger cover: Finding fine contaminants (opens in a new tab)" class="cover-link" href="assets/images/covers/hair-detection.svg" rel="noopener noreferrer" target="_blank">
+              <img alt="An actual material-inspection image and an enlarged crop reveal the same fine hair-like contaminant inside its original annotation." decoding="async" height="675" loading="lazy" src="assets/images/covers/hair-detection.svg" width="1200"/>
+              <span aria-hidden="true" class="cover-zoom"><svg aria-hidden="true" class="icon icon-expand" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"></path></svg></span>
+              </a>
+              <figcaption><span>Hair detection / overview and detail</span><span class="cover-kind">Source example</span></figcaption>
+              </figure>
+              <div class="work-body" role="group" aria-label="Inside the work">
+                <p>Hair detection in visually complex inspection images, with an emphasis on learning from limited data and maintaining reliability under image corruption.</p>
+                <div class="work-tags"><span>Small-data learning</span><span>Robust vision</span></div>
+                <p><strong>The challenge.</strong> Detect fine hair-like contaminants against complex material textures.</p>
+                <p><strong>The approach.</strong> Robust training and augmentation, evaluated on a small internal dataset and severity-5 image corruptions.</p>
+                <p><strong>The context.</strong> Scientific advisory work on industrial computer vision at LEMA.</p>
+              </div>
+              <p class="cover-source-note"><strong>About the cover.</strong> The overview and magnified detail use the same original inspection image. The red box is a source annotation, not a new prediction.</p>
+            </div>
+          </details>
         </article>
         <article class="work-card" data-category="research systems" id="work-forecasting">
-          <figure class="project-cover">
-            <a class="cover-link" href="assets/images/covers/forecasting.webp" target="_blank" rel="noopener noreferrer" aria-label="View larger cover: Forecasting with calibrated uncertainty (opens in a new tab)">
-              <img src="assets/images/covers/forecasting.webp" width="1200" height="675" alt="A conceptual pipeline separates historical observations at a forecast cutoff, combines specialist estimates, and produces a calibrated forecast." loading="lazy" decoding="async">
-              <span class="cover-zoom" aria-hidden="true"><svg class="icon icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/></svg></span>
-            </a>
-            <figcaption><span>Past observations to calibrated forecasts</span><span class="cover-kind">Method illustration</span></figcaption>
-          </figure>
-          <div class="work-body"><div class="work-meta"><span>ML systems</span><span>Independent research · 2026</span></div><h3>Forecasting with calibrated uncertainty</h3><p>A point-in-time forecasting and model-comparison system that combines specialist predictions, calibrated probabilities, and tests of ranking stability.</p><div class="work-tags"><span>Probabilistic forecasting</span><span>Model evaluation</span></div><details><summary>Inside the work <svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><div class="work-details"><p><strong>The question.</strong> How should models be compared when predictions arrive at different times and evidence is incomplete?</p><p><strong>The approach.</strong> Split data by label-resolution date, combine specialist models with contextual log-opinion pooling, calibrate outputs, and compare matched forecasts with Bradley–Terry/Elo rankings.</p><p><strong>The scope.</strong> Independent research using daily equity data, reproducible artifacts, and offline evaluation.</p><p class="cover-source-note"><strong>About the cover.</strong> A conceptual forecasting workflow. The drawn observations and forecast are illustrative, not measured predictions, performance results, or investment returns.</p></div></details></div>
+          <details>
+            <summary>
+              <h3>
+                <span class="print"><img src="assets/art/forecasting.webp" width="900" height="600" loading="lazy" decoding="async" fetchpriority="low" alt=""></span>
+                <span class="work-meta"><span>ML systems</span><span>Independent research · 2026</span></span>
+                <span class="project-title">Forecasting with calibrated uncertainty</span>
+                <svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+              </h3>
+            </summary>
+            <div class="project-info">
+              <figure class="project-cover">
+              <a aria-label="View larger cover: Forecasting with calibrated uncertainty (opens in a new tab)" class="cover-link" href="assets/images/covers/forecasting.svg" rel="noopener noreferrer" target="_blank">
+              <img alt="A conceptual pipeline separates historical observations at a forecast cutoff, combines specialist estimates, and produces a calibrated forecast." decoding="async" height="675" loading="lazy" src="assets/images/covers/forecasting.svg" width="1200"/>
+              <span aria-hidden="true" class="cover-zoom"><svg aria-hidden="true" class="icon icon-expand" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"></path></svg></span>
+              </a>
+              <figcaption><span>Past observations to calibrated forecasts</span><span class="cover-kind">Method illustration</span></figcaption>
+              </figure>
+              <div class="work-body" role="group" aria-label="Inside the work">
+                <p>A point-in-time forecasting and model-comparison system that combines specialist predictions, calibrated probabilities, and tests of ranking stability.</p>
+                <div class="work-tags"><span>Probabilistic forecasting</span><span>Model evaluation</span></div>
+                <p><strong>The question.</strong> How should models be compared when predictions arrive at different times and evidence is incomplete?</p>
+                <p><strong>The approach.</strong> Split data by label-resolution date, combine specialist models with contextual log-opinion pooling, calibrate outputs, and compare matched forecasts with Bradley–Terry/Elo rankings.</p>
+                <p><strong>The scope.</strong> Independent research using daily equity data, reproducible artifacts, and offline evaluation.</p>
+              </div>
+              <p class="cover-source-note"><strong>About the cover.</strong> A conceptual forecasting workflow. The drawn observations and forecast are illustrative, not measured predictions, performance results, or investment returns.</p>
+            </div>
+          </details>
         </article>
       </div>
     </section>
     <section class="publications-section" id="publications" aria-labelledby="publications-title">
       <div class="container section">
-        <div class="section-heading"><div><p class="eyebrow">02 / Publications & presentations</p><h2 id="publications-title">The research behind the work.</h2></div><p>Selected contributions to machine learning,<br class="desktop-break"> design automation, and applied AI.</p></div>
+        <div class="section-heading">
+          <div><p class="eyebrow">02 / Publications & presentations</p><h2 id="publications-title">The research behind the work.</h2></div>
+          <p class="section-description">Selected contributions to machine learning, design automation, and applied AI.</p>
+        </div>
         <ol class="publication-list">
           <li><span class="publication-year">2026</span><div class="publication-body"><div class="publication-meta"><span>SPIE Advanced Lithography + Patterning</span><span class="type-label">Presentation</span></div><h3>Machine-Learning Solution for Cu Dishing Metrology in Advanced Packaging</h3><p>Semiconductor metrology · Conference presentation</p></div><span class="publication-end">Industry research</span></li>
           <li><span class="publication-year">2025</span><div class="publication-body"><div class="publication-meta"><span>DAC</span><span class="type-label award-tag">Best Paper Nominee</span></div><h3><a href="https://doi.org/10.1109/DAC63849.2025.11132637" target="_blank" rel="noopener noreferrer">CirSTAG: Circuit Stability Analysis on Graph-based Manifolds <svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3h7v7M21 3l-11 11M10 3H3v18h18v-7"/></svg></a></h3><p>First author · Graph learning & stability</p></div><a class="publication-end" href="https://www.csl.cornell.edu/~zhiruz/pdfs/cirstag-dac2025.pdf" target="_blank" rel="noopener noreferrer" aria-label="Read CirSTAG paper (PDF, opens in new tab)">Paper (PDF) <svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3h7v7M21 3l-11 11M10 3H3v18h18v-7"/></svg></a></li>
@@ -197,9 +460,9 @@
       </div>
     </section>
     <section class="section container about-section" id="about" aria-labelledby="about-title">
-      <div class="about-intro"><div><p class="eyebrow">03 / A little background</p><h2 id="about-title">A researcher’s curiosity.<br>An engineer’s mindset.</h2></div><div class="about-story"><p>I’m an AI researcher and engineer with a Ph.D. in Computer Engineering from Stevens Institute of Technology. My work bridges the mathematical foundations of machine learning and the demands of real systems.</p><p>At KLA, I develop AI for semiconductor metrology and inspection. Previously, I researched adversarial robustness and graph learning at Stevens, advised industrial vision teams, and led an AI lab building interactive avatar systems.</p><p class="about-principle">The thread through it all: understand why a model works, where it fails, and how to make it useful.</p></div></div>
+      <div class="about-intro"><div><p class="eyebrow">03 / A little background</p><h2 id="about-title">A researcher’s curiosity.<br> An engineer’s mindset.</h2></div><div class="about-story"><p>I’m an AI researcher and engineer with a Ph.D. in Computer Engineering from Stevens Institute of Technology. My work bridges the mathematical foundations of machine learning and the demands of real systems.</p><p>At KLA, I develop AI for semiconductor metrology and inspection. Previously, I researched adversarial robustness and graph learning at Stevens, advised industrial vision teams, and led an AI lab building interactive avatar systems.</p><p class="about-principle">The thread through it all: understand why a model works, where it fails, and how to make it useful.</p></div></div>
       <div class="background-grid">
-        <figure class="portrait"><img src="images/pic10.jpg" alt="Wuxinlin Cheng standing outdoors in front of a castle." width="2930" height="2070" loading="lazy"><figcaption><span>Wuxinlin Cheng</span><span>Researcher. Engineer. Always curious.</span></figcaption></figure>
+        <figure class="portrait"><img src="images/pic10.jpg" alt="Wuxinlin Cheng standing outdoors in front of a castle." width="2930" height="2070" loading="lazy" decoding="async"><figcaption><span>Wuxinlin Cheng</span><span>Researcher. Engineer. Always curious.</span></figcaption></figure>
         <div class="experience"><h3 class="small-heading">Along the way</h3><ol class="timeline"><li><span class="timeline-period">2024–present</span><div><h4>KLA Corporation</h4><p>AI Algorithm Engineer, Deep Learning</p><span>Semiconductor metrology & inspection</span></div></li><li><span class="timeline-period">2020–2025</span><div><h4>Stevens Institute of Technology</h4><p>Research Assistant</p><span>Adversarial robustness & graph learning</span></div></li><li><span class="timeline-period">2023–2024</span><div><h4>Stealth Startup</h4><p>Scientific Advisor & AI Lab Lead</p><span>Multimodal avatars · Concurrent with Ph.D.</span></div></li><li><span class="timeline-period">2021–2023</span><div><h4>LEMA Technology</h4><p>Scientific Advisor</p><span>Industrial computer vision · Concurrent with Ph.D.</span></div></li></ol></div>
       </div>
       <section class="service-panel" id="service" aria-labelledby="service-title">
@@ -212,13 +475,32 @@
       </div>
       <div class="toolkit"><span class="small-heading">Tools I work with</span><p>Python <span>/</span> C++ <span>/</span> PyTorch <span>/</span> TensorFlow <span>/</span> Scientific computing</p></div>
     </section>
-    <section class="contact-section" id="contact" aria-labelledby="contact-title"><div class="container contact-inner"><div><p class="eyebrow">04 / Let’s connect</p><h2 id="contact-title">Good work starts<br>with a conversation.</h2><p>For research collaborations, applied AI opportunities,<br class="desktop-break"> or a thoughtful exchange of ideas.</p></div><div class="contact-links"><a class="linkedin-link" href="https://www.linkedin.com/in/wuxinlin-cheng-79668a114/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3h7v7M21 3l-11 11M10 3H3v18h18v-7"/></svg></a><p class="contact-note">Research, applied AI, and thoughtful conversations.</p></div></div></section>
+    <section class="contact-section" id="contact" aria-labelledby="contact-title"><div class="container contact-inner"><div><p class="eyebrow">04 / Let’s connect</p><h2 id="contact-title">Good work starts<br> with a conversation.</h2><p>For research collaborations, applied AI opportunities,<br class="desktop-break"> or a thoughtful exchange of ideas.</p></div><div class="contact-links"><a class="button" href="https://www.linkedin.com/in/wuxinlin-cheng-79668a114/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3h7v7M21 3l-11 11M10 3H3v18h18v-7"/></svg></a></div></div></section>
   </main>
-  <dialog id="cover-viewer" aria-labelledby="cover-viewer-title" aria-describedby="cover-viewer-caption">
-    <div class="viewer-header"><h2 id="cover-viewer-title">Project cover</h2><button type="button" autofocus>Close image <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
-    <img src="assets/images/covers/wafer-segmentation.webp" width="1200" height="675" alt="Project cover, enlarged." loading="lazy">
-    <p id="cover-viewer-caption"></p>
+  <dialog id="project-viewer" aria-labelledby="project-viewer-title">
+    <div class="viewer-header">
+      <h2 id="project-viewer-title">Project</h2>
+      <button type="button" class="circle" aria-label="Close project" autofocus><svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </div>
   </dialog>
-  <footer class="site-footer container"><p>© 2026 Wuxinlin Cheng</p><button id="motion-toggle" type="button" hidden><span id="motion-label">Pause background motion</span></button><a href="#top">Back to top <svg class="icon icon-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3h16M12 21V7m-6 6 6-6 6 6"/></svg></a></footer>
+  <dialog id="cover-viewer" aria-labelledby="cover-viewer-title" aria-describedby="cover-viewer-caption">
+    <div class="viewer-header">
+      <h2 id="cover-viewer-title">Project cover</h2>
+      <button type="button" class="circle" aria-label="Close image" autofocus><svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </div>
+    <div class="figure-viewport" id="figure-viewport" tabindex="0" role="group" aria-labelledby="cover-viewer-title">
+      <img src="assets/images/covers/wafer-segmentation.svg" width="1200" height="675" alt="Project cover, enlarged." loading="lazy">
+    </div>
+    <div class="figure-footer">
+      <p id="cover-viewer-caption"></p>
+      <button type="button" class="figure-zoom" aria-controls="figure-viewport">Zoom in</button>
+    </div>
+  </dialog>
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Wuxinlin Cheng</p>
+      <a class="text-link" href="#top">Back to top <svg class="icon icon-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a>
+    </div>
+  </footer>
 </body>
 </html>

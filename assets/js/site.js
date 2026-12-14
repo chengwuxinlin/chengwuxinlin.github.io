@@ -1,205 +1,190 @@
 (() => {
   "use strict";
 
-  function initWorkFilters() {
-    const tools = document.getElementById("work-tools");
-    const count = document.getElementById("work-count");
-    const projects = Array.from(document.querySelectorAll("#work article[data-category]"));
-    const buttons = tools ? Array.from(tools.querySelectorAll("button[data-filter]")) : [];
+  function navigation() {
+    const menu = document.querySelector(".menu-toggle");
+    const nav = document.getElementById("main-nav");
+    const links = Array.from(nav.querySelectorAll("a"));
+    const sections = links.map(link => document.querySelector(link.hash));
+    const narrow = matchMedia("(max-width: 800px)");
+
+    function toggle(open) {
+      nav.classList.toggle("open", open);
+      menu.setAttribute("aria-expanded", String(open));
+    }
+
+    nav.classList.add("enhanced");
+    menu.hidden = false;
+    menu.addEventListener("click", () => toggle(!nav.classList.contains("open")));
+    document.addEventListener("click", event => {
+      if (!menu.contains(event.target)) toggle(false);
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && nav.classList.contains("open")) {
+        toggle(false);
+        menu.focus();
+      }
+    });
+    document.addEventListener("focusin", event => {
+      if (!event.target.closest(".site-header")) toggle(false);
+    });
+    narrow.addEventListener("change", () => toggle(false));
+
+    let current = -1;
+    let frame = 0;
+    function updatePosition() {
+      frame = 0;
+      const line = Math.max(menu.closest("header").offsetHeight + 2, window.innerHeight * 0.25);
+      const end = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
+      let active = -1;
+      sections.forEach((section, index) => {
+        if (section.getBoundingClientRect().top <= line || end) active = index;
+      });
+      if (current === active) return;
+      current = active;
+      links.forEach((link, index) => {
+        if (index === current) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(updatePosition);
+    }
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    if ("ResizeObserver" in window) new ResizeObserver(schedule).observe(document.body);
+    schedule();
+  }
+
+  function catalogue() {
+    const grid = document.getElementById("catalogue");
+    const projects = Array.from(grid.querySelectorAll("article"));
+    const filters = document.querySelectorAll("[data-filter]");
     const search = document.getElementById("project-search");
-    const total = document.getElementById("project-total");
     const empty = document.getElementById("empty-results");
-    const reset = document.getElementById("reset-projects");
+    const count = document.getElementById("work-count");
+    const layouts = document.querySelector(".view-switch");
+    const texts = projects.map(project => project.textContent.toLowerCase());
+    let selected = "all";
 
-    if (!tools || !projects.length || !buttons.length) return;
-
-    let activeFilter = "all";
-    const searchable = projects.map((project) =>
-      project.querySelector(".work-body").textContent.toLocaleLowerCase());
-    if (total) total.textContent = projects.length;
-
-    function applyFilter(filter) {
-      activeFilter = filter;
-      let visibleCount = 0;
-      const terms = (search ? search.value : "").trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
-
-      projects.forEach((project, index) => {
-        const categories = (project.dataset.category || "").split(/\s+/);
-        const matches = (filter === "all" || categories.includes(filter)) &&
-          terms.every((term) => searchable[index].includes(term));
-        project.hidden = !matches;
-        if (matches) visibleCount += 1;
+    function apply() {
+      const terms = search.value.trim().toLowerCase().split(/\s+/);
+      let matches = 0;
+      projects.forEach((project, i) => {
+        const relevant = selected === "all" || project.dataset.category.split(" ").includes(selected);
+        project.hidden = !relevant || !terms.every(word => texts[i].includes(word));
+        if (!project.hidden) matches++;
       });
-
-      buttons.forEach((button) => {
-        button.setAttribute("aria-pressed", String(button.dataset.filter === filter));
-      });
-
-      if (count) {
-        count.textContent = `${visibleCount} of ${projects.length} projects`;
-      }
-      if (empty) empty.hidden = visibleCount !== 0;
+      filters.forEach(filter => filter.setAttribute("aria-pressed", String(filter.dataset.filter === selected)));
+      count.textContent = matches + " of " + projects.length + " projects";
+      count.classList.toggle("sr-only", matches === projects.length);
+      empty.hidden = matches !== 0;
+    }
+    function reset() {
+      search.value = "";
+      selected = "all";
+      apply();
     }
 
-    buttons.forEach((button) => {
-      button.addEventListener("click", () => {
-        applyFilter(button.dataset.filter || "all");
-      });
+    filters.forEach(filter => filter.addEventListener("click", () => {
+      selected = filter.dataset.filter;
+      apply();
+    }));
+    search.addEventListener("input", apply);
+    document.getElementById("reset-projects").addEventListener("click", () => {
+      reset();
+      search.focus();
     });
-    if (search) search.addEventListener("input", () => applyFilter(activeFilter));
-    if (reset) reset.addEventListener("click", () => {
-      if (search) search.value = "";
-      applyFilter("all");
-      if (search) search.focus();
+    const layoutButtons = layouts.querySelectorAll("button");
+    layoutButtons.forEach(button => button.addEventListener("click", () => {
+      grid.classList.toggle("list", button.dataset.view === "list");
+      layoutButtons.forEach(item => item.setAttribute("aria-pressed", String(button === item)));
+    }));
+    window.addEventListener("hashchange", () => {
+      const target = projects.find(p => "#" + p.id === location.hash);
+      if (target?.hidden) {
+        reset();
+        target.scrollIntoView();
+      }
     });
-
-    applyFilter("all");
-    tools.hidden = false;
+    document.getElementById("project-total").textContent = projects.length;
+    document.getElementById("work-tools").hidden = false;
+    layouts.hidden = false;
+    apply();
   }
 
-  function initReadingPosition() {
-    if (!("IntersectionObserver" in window)) return;
+  function viewers() {
+    const project = document.getElementById("project-viewer");
+    const cover = document.getElementById("cover-viewer");
+    if (typeof project.showModal !== "function") return;
 
-    const links = Array.from(document.querySelectorAll('.primary-nav a[href^="#"]'));
-    const sections = links
-      .map((link) => document.getElementById(link.getAttribute("href").slice(1)))
-      .filter(Boolean);
-    const hero = document.querySelector(".hero");
-    if (!sections.length) return;
-
-    let observer;
-    let resizeFrame = 0;
-    let currentId = null;
-
-    function getReadingLine() {
-      const height = Math.max(1, window.innerHeight);
-      const scrollPadding = parseFloat(window.getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-      const preferredLine = Math.min(180, Math.max(96, height * 0.22));
-      return Math.min(height - 1, Math.max(preferredLine, scrollPadding + 1));
-    }
-
-    function setCurrent(id) {
-      if (id === currentId) return;
-      currentId = id;
-
-      links.forEach((link) => {
-        if (link.getAttribute("href") === `#${id}`) {
-          link.setAttribute("aria-current", "location");
-        } else {
-          link.removeAttribute("aria-current");
-        }
+    for (const dialog of [project, cover]) {
+      dialog.querySelector("button").addEventListener("click", () => dialog.close());
+      dialog.addEventListener("click", event => {
+        if (event.target !== dialog) return;
+        const box = dialog.getBoundingClientRect();
+        if (event.clientX < box.left || event.clientX > box.right ||
+            event.clientY < box.top || event.clientY > box.bottom) dialog.close();
       });
     }
 
-    function updateCurrent() {
-      const readingLine = getReadingLine();
-      const heroBounds = hero ? hero.getBoundingClientRect() : null;
-
-      if (heroBounds && heroBounds.bottom > readingLine) {
-        setCurrent("");
-        return;
+    const viewport = cover.querySelector(".figure-viewport");
+    const image = viewport.querySelector("img");
+    const zoom = cover.querySelector(".figure-zoom");
+    function setZoom(enlarged, x = .5, y = .5) {
+      viewport.classList.toggle("zoomed", enlarged);
+      zoom.textContent = enlarged ? "Zoom out" : "Zoom in";
+      if (enlarged) {
+        viewport.scrollLeft = image.clientWidth * x - viewport.clientWidth / 2;
+        viewport.scrollTop = image.clientHeight * y - viewport.clientHeight / 2;
       }
-
-      const atEnd = window.scrollY > 0 &&
-        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3;
-      if (atEnd) {
-        setCurrent(sections[sections.length - 1].id);
-        return;
-      }
-
-      let activeId = "";
-      sections.forEach((section) => {
-        if (section.getBoundingClientRect().top <= readingLine + 1) {
-          activeId = section.id;
-        }
-      });
-      setCurrent(activeId);
     }
-
-    function observeSections() {
-      if (observer) observer.disconnect();
-
-      const height = window.innerHeight;
-      const readingLine = getReadingLine();
-      const bottomMargin = Math.max(0, height - readingLine - 1);
-
-      observer = new IntersectionObserver(updateCurrent, {
-        rootMargin: `-${readingLine}px 0px -${bottomMargin}px 0px`,
-        threshold: 0
-      });
-
-      sections.forEach((section) => observer.observe(section));
-      if (hero) observer.observe(hero);
-      updateCurrent();
-    }
-
-    observeSections();
-
-    window.addEventListener("resize", () => {
-      if (resizeFrame) window.cancelAnimationFrame(resizeFrame);
-      resizeFrame = window.requestAnimationFrame(() => {
-        resizeFrame = 0;
-        observeSections();
-      });
+    zoom.addEventListener("click", () => {
+      setZoom(!viewport.classList.contains("zoomed"));
+      if (viewport.classList.contains("zoomed")) viewport.focus({ preventScroll: true });
+    });
+    image.addEventListener("click", event => {
+      setZoom(!viewport.classList.contains("zoomed"),
+        event.offsetX / image.clientWidth, event.offsetY / image.clientHeight);
     });
 
-    // A short final section may never reach the reading line.
-    // Keep its navigation state accurate when the page reaches its end.
-    window.addEventListener("scroll", () => {
-      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3;
-      if (atEnd || currentId === sections[sections.length - 1].id) {
-        updateCurrent();
-      }
-    }, { passive: true });
-  }
-
-  function initCoverViewer() {
-    const viewer = document.getElementById("cover-viewer");
-    if (!viewer || typeof viewer.showModal !== "function") return;
-    const image = viewer.querySelector("img");
-    const title = document.getElementById("cover-viewer-title");
-    const caption = document.getElementById("cover-viewer-caption");
-    const close = viewer.querySelector("button");
-    let opener = null;
-
-    document.querySelectorAll(".cover-link").forEach((link) => {
-      link.setAttribute("aria-label", `Enlarge cover: ${link.closest("article").querySelector("h3").textContent}`);
+    // Leave the native disclosure and real image link intact as fallbacks.
+    document.querySelectorAll(".work-card").forEach(card => {
+      const summary = card.querySelector("summary");
+      const title = summary.querySelector(".project-title").textContent;
+      const content = card.querySelector(".project-info");
+      const link = content.querySelector(".cover-link");
+      link.setAttribute("aria-label", "Enlarge cover: " + title);
       link.setAttribute("aria-haspopup", "dialog");
-      link.addEventListener("click", (event) => {
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      summary.setAttribute("aria-haspopup", "dialog");
+      summary.addEventListener("click", event => {
         event.preventDefault();
-        opener = link;
-        const source = link.querySelector("img");
-        image.src = source.src;
-        image.alt = source.alt;
-        title.textContent = link.closest("article").querySelector("h3").textContent;
-        caption.textContent = Array.from(link.closest("figure").querySelector("figcaption").children)
-          .map((part) => part.textContent).join(" · ");
-        viewer.showModal();
-        close.focus();
+        project.querySelector("h2").textContent = title;
+        const detail = content.cloneNode(true);
+        detail.querySelector("img").loading = "eager";
+        project.append(detail);
+        project.showModal();
+        project.scrollTop = 0;
       });
     });
-    close.addEventListener("click", () => viewer.close());
-    viewer.addEventListener("click", (event) => {
-      if (event.target !== viewer) return;
-      const box = viewer.getBoundingClientRect();
-      if (event.clientX < box.left || event.clientX > box.right ||
-          event.clientY < box.top || event.clientY > box.bottom) viewer.close();
-    });
-    viewer.addEventListener("close", () => {
-      if (opener && opener.isConnected) opener.focus();
+    project.addEventListener("close", () => project.querySelector(".project-info")?.remove());
+    project.addEventListener("click", event => {
+      const link = event.target.closest(".cover-link");
+      if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const source = link.querySelector("img");
+      setZoom(false);
+      image.src = source.src;
+      image.alt = source.alt;
+      cover.querySelector("h2").textContent = project.querySelector("h2").textContent;
+      const parts = link.closest("figure").querySelectorAll("figcaption span");
+      cover.querySelector("p").textContent = Array.from(parts, span => span.textContent).join(" · ");
+      cover.showModal();
+      cover.scrollTop = 0;
     });
   }
 
-  function init() {
-    initWorkFilters();
-    initReadingPosition();
-    initCoverViewer();
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init, { once: true });
-  } else {
-    init();
-  }
+  navigation();
+  catalogue();
+  viewers();
 })();

@@ -1,6 +1,10 @@
 # Project cover sources
 
-All covers are 1200 × 675 pixels. Downloaded source papers and video, plus generation intermediates, are kept outside the published site in the ignored `.local/cover-sources/` folder. Supplied original project figures remain in `images/`.
+The detail view and its zoomed version use the same 1200 × 675 SVG for each project. The source notes below apply to the corresponding SVGs and their earlier WebP versions. The gallery illustrations in `assets/art/` are original conceptual prints.
+
+`scripts/covers/build_figures.cjs` redraws the schematics, labels and layouts with the gallery palettes and the site's [DM Sans font](../../fonts/). For wafer segmentation, SPADE, SGM-PINN, avatars, vial inspection and hair detection, each SVG embeds its original WebP unchanged and displays the relevant panels through SVG viewports. The SGM-PINN SVG retains the map and color scale with a new sampling illustration, typography and layout under the same [CC BY-NC-SA 4.0 license](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+Downloaded papers, video and intermediate files stay outside the published site in the ignored `.local/cover-sources/` folder. Supplied original project figures remain in `images/`.
 
 - **wafer-segmentation.webp:** An original AI-generated illustration, with typography composed for this website. This is not a KLA sample or actual segmentation output.
 - **cirstag.webp:** Original logic-gate schematic and deterministic replot of the DES row in Table I of [CirSTAG](https://www.csl.cornell.edu/~zhiruz/pdfs/cirstag-dac2025.pdf). Values are mean relative changes in GNN-predicted arrival time: stable 0.0068%, sensitive 0.5211%, with 10× pin-capacitance scaling and 10% of nodes perturbed. The schematic is not the benchmark's physical circuit layout.
@@ -15,4 +19,4 @@ All covers are 1200 × 675 pixels. Downloaded source papers and video, plus gene
 - **forecasting.webp:** Original conceptual timeline and calibration workflow. Past observations, specialist paths, and the widening forecast range are illustrative, without actual market data, claimed confidence levels, measured accuracy, or investment returns.
 - **copper-dishing.webp:** Original conceptual cross-section and ML estimation workflow. Copper geometry and depth dimension are schematic, without measured profiles, numerical dimensions, or proprietary data.
 
-The SGM cover's license applies to that adaptation, not to the rest of this website or unrelated assets. Source materials retain their respective rights. Local rebuild scripts are in `scripts/covers/`; they require Pillow, local source artifacts, and (for avatar frames) FFmpeg.
+The SGM-PINN license covers those adaptations only. Source materials retain their respective rights. See the [README](../../../README.md) for rebuild instructions.

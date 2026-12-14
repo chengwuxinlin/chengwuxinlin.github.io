@@ -1,29 +1,29 @@
-/* The paper is the base layer; the field stays behind every reading surface. */
-body { isolation: isolate; }
-#ambient-field {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
+.art, .stage { position: absolute; inset: 0; }
+.stage {
+  background: right center / 68% auto no-repeat url(../images/folded-wave.webp);
+  mask-image: linear-gradient(90deg, transparent 34%, rgb(0 0 0 / 5%) 41%, #000 56%);
 }
-#motion-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 36px;
-  padding: 5px 0;
-  border: 0;
-  border-bottom: 1px solid transparent;
-  background: transparent;
-  color: var(--muted, #626a61);
-  font: 11px/1.5 var(--sans, sans-serif);
-  text-align: left;
+#ambient-field { width: 100%; height: 100%; display: block; touch-action: pan-y pinch-zoom; }
+.stage.is-live { background-image: none; }
+.stage:not(.is-live) canvas { visibility: hidden; }
+#pointer-trace { position: fixed; top: 0; left: 0; pointer-events: none; }
+/* Keep the trace behind the type and the prints, above the section backgrounds. */
+.focus-strip, .publications-section .container, .about-section, .contact-inner,
+.site-footer .container { position: relative; }
+#motion-toggle { position: absolute; right: max(var(--gutter), (100% - 1500px) / 2); bottom: 32px; }
+#motion-toggle .icon { width: 17px; height: 17px; stroke-width: 2.4px; }
+#motion-toggle .icon-play { fill: currentColor; }
+#motion-toggle:not(.paused) .icon-play, #motion-toggle.paused .icon-pause { display: none; }
+@media (min-width: 801px) and (max-width: 1150px) {
+  .stage { mask-image: linear-gradient(90deg, transparent 40%, rgb(0 0 0 / 6%) 48%, #000 61%); }
 }
-#motion-toggle:hover { color: var(--green, #234b3e); border-bottom-color: currentColor; }
-#motion-toggle:focus-visible { outline: 2px solid var(--green, #234b3e); outline-offset: 5px; }
-#motion-toggle[hidden] { display: none !important; }
+.stage.is-live.is-gpu { mask-image: none; }
+@media (max-width: 800px) {
+  .art { position: relative; height: clamp(280px, 86vw, 490px); }
+  .stage { background-position: center; background-size: 120% auto; mask-image: none; }
+  #motion-toggle { bottom: 18px; }
+}
 @media print {
-  #ambient-field, #motion-toggle { display: none !important; }
+  .stage.is-live { background-image: url(../images/folded-wave.webp); }
+  #motion-toggle, #ambient-field, #pointer-trace { display: none; }
 }
